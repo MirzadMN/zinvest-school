@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZInvest — Learn Trading From Scratch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00C896;--green-dark:#00A47A;--green-pale:#E8FBF5;--navy:#0B1D35;--navy-mid:#1A3352;--slate:#4A5568;--muted:#718096;--border:#E2E8F0;--bg:#FAFBFD;--white:#fff;--amber:#F6AD55;--red:#FC8181;--shadow:0 1px 3px rgba(0,0,0,0.1);--shadow-lg:0 10px 25px rgba(0,0,0,0.1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--navy);line-height:1.7;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:84px;}
+.logo{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:800;color:var(--navy);letter-spacing:-0.5px;text-decoration:none;flex-shrink:0;}
+.logo span{color:var(--green);}
+nav ul{list-style:none;display:flex;gap:0.1rem;align-items:center;flex-wrap:nowrap;}
+nav ul a{text-decoration:none;color:var(--slate);font-size:0.87rem;font-weight:500;padding:6px 11px;border-radius:7px;transition:background 0.2s,color 0.2s;white-space:nowrap;}
+nav ul a:hover{background:var(--green-pale);color:var(--green-dark);}
+.nav-cta{background:var(--navy)!important;color:#fff!important;}
+.nav-cta:hover{background:var(--green-dark)!important;color:#fff!important;}
+.nav-search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:24px;padding:6px 14px;flex:1;max-width:280px;transition:box-shadow 0.2s;position:relative;}
+.nav-search:focus-within{box-shadow:0 0 0 3px rgba(0,200,150,0.2);border-color:var(--green);}
+.nav-search input{border:none;background:transparent;font-size:0.84rem;color:var(--navy);outline:none;width:100%;font-family:'DM Sans',sans-serif;}
+.nav-search input::placeholder{color:var(--muted);}
+#nav-results{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);z-index:300;max-height:360px;overflow-y:auto;}
+
+/* SEARCH RESULTS */
+.sr-item{display:flex;align-items:flex-start;gap:10px;padding:10px 15px;cursor:pointer;border-bottom:1px solid var(--border);text-decoration:none;transition:background 0.15s;}
+.sr-item:last-child{border-bottom:none;}
+.sr-item:hover{background:var(--green-pale);}
+.sr-tag{font-size:0.68rem;color:var(--green-dark);font-weight:700;background:var(--green-pale);padding:2px 8px;border-radius:10px;flex-shrink:0;margin-top:3px;}
+.sr-name{font-size:0.88rem;color:var(--navy);font-weight:500;}
+.sr-desc{font-size:0.76rem;color:var(--muted);margin-top:1px;}
+.sr-empty{padding:1.4rem;text-align:center;color:var(--muted);font-size:0.88rem;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 55%,#0F3460 100%);color:white;padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(0,200,150,0.14) 0%,transparent 60%);}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,200,150,0.18);border:1px solid rgba(0,200,150,0.4);color:var(--green);font-size:0.76rem;font-weight:700;padding:5px 14px;border-radius:20px;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1.15;max-width:720px;margin:0 auto 1.2rem;letter-spacing:-1px;position:relative;}
+.hero h1 em{font-style:italic;color:var(--green);}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,0.72);max-width:500px;margin:0 auto 2.5rem;position:relative;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;}
+.btn-primary{background:var(--green);color:var(--navy);font-weight:700;padding:13px 30px;border-radius:10px;text-decoration:none;font-size:0.93rem;transition:transform 0.2s,background 0.2s;}
+.btn-primary:hover{background:#00dba7;transform:translateY(-2px);}
+.btn-outline{border:1.5px solid rgba(255,255,255,0.3);color:white;padding:13px 30px;border-radius:10px;text-decoration:none;font-size:0.93rem;transition:border-color 0.2s,background 0.2s;}
+.btn-outline:hover{border-color:var(--green);background:rgba(0,200,150,0.08);}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap;position:relative;}
+.stat-num{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:800;color:var(--green);display:block;}
+.stat-lbl{font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:2px;}
+
+/* TOPIC BROWSER */
+#topics{background:white;border-bottom:1px solid var(--border);padding:3rem 2rem;}
+.section-label{text-align:center;font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dark);margin-bottom:8px;}
+#topics h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;text-align:center;margin-bottom:0.5rem;color:var(--navy);}
+#topics .sub{text-align:center;color:var(--muted);font-size:0.95rem;margin-bottom:2.5rem;}
+.search-hero-wrap{max-width:620px;margin:0 auto 2.5rem;position:relative;}
+.search-hero{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:10px 18px;transition:box-shadow 0.2s,border-color 0.2s;}
+.search-hero:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(0,200,150,0.15);}
+.search-hero input{flex:1;border:none;background:transparent;font-size:1rem;outline:none;font-family:'DM Sans',sans-serif;color:var(--navy);}
+.search-hero input::placeholder{color:var(--muted);}
+#big-results{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);z-index:300;max-height:400px;overflow-y:auto;}
+.filter-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
+.ftab{padding:7px 15px;border-radius:20px;border:1px solid var(--border);font-size:0.81rem;font-weight:600;cursor:pointer;background:white;color:var(--slate);transition:all 0.2s;}
+.ftab:hover,.ftab.active{background:var(--navy);color:white;border-color:var(--navy);}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto;}
+.sec-block{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:white;transition:box-shadow 0.2s;}
+.sec-block:hover{box-shadow:var(--shadow-lg);}
+.sec-header{padding:1rem 1.25rem;background:var(--navy);display:flex;align-items:center;gap:10px;}
+.sec-icon{font-size:1.3rem;}
+.sec-header h3{font-family:'Fraunces',serif;font-weight:700;color:white;font-size:1rem;}
+.sec-header .cnt{margin-left:auto;background:var(--green);color:var(--navy);font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:10px;flex-shrink:0;}
+.topic-list{padding:0.5rem 0;}
+.topic-item{display:flex;align-items:center;gap:10px;padding:7px 1.25rem;cursor:pointer;transition:background 0.15s;text-decoration:none;color:var(--slate);font-size:0.86rem;}
+.topic-item:hover{background:var(--green-pale);color:var(--green-dark);}
+.topic-item .dot{width:6px;height:6px;border-radius:50%;background:var(--border);flex-shrink:0;}
+.topic-item:hover .dot{background:var(--green);}
+.topic-item .lvl{margin-left:auto;font-size:0.66rem;font-weight:700;padding:1px 7px;border-radius:8px;flex-shrink:0;}
+.lvl-b{background:#E8FBF5;color:var(--green-dark);}
+.lvl-i{background:#EBF8FF;color:#2B6CB0;}
+.lvl-a{background:#FAF5FF;color:#6B46C1;}
+
+/* ARTICLE */
+.container{max-width:1200px;margin:0 auto;padding:0 2rem;}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:2.5rem;padding:3rem 0;}
+.chapter{background:white;border:1px solid var(--border);border-radius:16px;padding:2.5rem;margin-bottom:2rem;box-shadow:var(--shadow);}
+.chapter-num{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--green);font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:10px;}
+.chapter h2{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:800;color:var(--navy);margin-bottom:0.4rem;letter-spacing:-0.4px;}
+.chapter .intro-text{color:var(--slate);font-size:1rem;margin-bottom:1.5rem;}
+.chapter p{color:var(--slate);font-size:0.94rem;margin-bottom:1rem;line-height:1.75;}
+.chapter h3{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin:1.6rem 0 0.6rem;}
+.chapter ul{padding-left:1.5rem;color:var(--slate);font-size:0.93rem;margin:0.8rem 0;}
+.chapter ul li{margin-bottom:5px;}
+
+/* BOXES */
+.card{background:white;border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.2rem;box-shadow:var(--shadow);transition:box-shadow 0.2s,transform 0.2s;}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.card h3{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;}
+.card p{color:var(--slate);font-size:0.9rem;line-height:1.7;}
+.def-box{background:var(--green-pale);border-left:4px solid var(--green);border-radius:0 10px 10px 0;padding:1.1rem 1.4rem;margin:1.4rem 0;}
+.def-box .def-label{font-size:0.66rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green-dark);margin-bottom:4px;}
+.def-box p{color:var(--navy);font-size:0.92rem;margin:0;}
+.tip-box{background:#FFF8E6;border:1px solid #F6AD55;border-radius:10px;padding:1.1rem 1.4rem;margin:1.4rem 0;display:flex;gap:12px;}
+.tip-box p{color:#744210;font-size:0.87rem;margin:0;}
+.tip-box strong{color:#744210;font-size:0.82rem;display:block;margin-bottom:3px;}
+.warn-box{background:#FFF5F5;border:1px solid #FC8181;border-radius:10px;padding:1.1rem 1.4rem;margin:1.4rem 0;display:flex;gap:12px;}
+.warn-box p{color:#742A2A;font-size:0.87rem;margin:0;}
+.warn-box strong{color:#742A2A;display:block;margin-bottom:3px;}
+.tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+
+/* STEPS */
+.steps{margin:1.5rem 0;}
+.step{display:flex;gap:1.2rem;margin-bottom:1.2rem;align-items:flex-start;}
+.step-num{width:34px;height:34px;background:var(--navy);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;margin-top:2px;}
+.step-body h4{font-weight:600;color:var(--navy);margin-bottom:2px;font-size:0.93rem;}
+.step-body p{color:var(--slate);font-size:0.87rem;margin:0;}
+
+/* GRIDS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0;}
+.factor-card{border:1px solid var(--border);border-radius:12px;padding:1.1rem;background:var(--bg);}
+.factor-card .fi{font-size:1.4rem;margin-bottom:6px;}
+.factor-card h4{font-weight:600;color:var(--navy);font-size:0.88rem;margin-bottom:3px;}
+.factor-card p{color:var(--muted);font-size:0.79rem;margin:0;line-height:1.5;}
+
+/* TABLES */
+.data-table{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:0.86rem;}
+.data-table th{background:var(--navy);color:white;padding:9px 13px;text-align:left;font-weight:600;font-size:0.78rem;}
+.data-table th:first-child{border-radius:8px 0 0 0;}
+.data-table th:last-child{border-radius:0 8px 0 0;}
+.data-table td{padding:9px 13px;border-bottom:1px solid var(--border);color:var(--slate);}
+.data-table tr:hover td{background:#F7FAFC;}
+.metrics-table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:0.84rem;}
+.metrics-table th{background:#F7FAFC;color:var(--navy);padding:9px 12px;text-align:left;font-weight:700;border-bottom:2px solid var(--border);}
+.metrics-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--slate);}
+.metrics-table tr:hover td{background:#F7FAFC;}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:0.68rem;font-weight:600;}
+.badge-g{background:var(--green-pale);color:var(--green-dark);}
+.badge-a{background:#FFFBEB;color:#92400E;border:1px solid #F6AD55;}
+.badge-b{background:#EBF8FF;color:#2B6CB0;}
+.badge-r{background:#FFF5F5;color:#742A2A;border:1px solid #FC8181;}
+
+/* GLOSSARY */
+.gloss-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.4rem 0;}
+.gloss-item{background:white;border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;}
+.gloss-item dt{font-weight:700;color:var(--navy);font-size:0.91rem;margin-bottom:3px;}
+.gloss-item dd{color:var(--muted);font-size:0.81rem;margin:0;}
+
+/* QUIZ */
+.quiz-box{background:linear-gradient(135deg,var(--navy) 0%,#1a3a5c 100%);border-radius:16px;padding:2rem;margin:2rem 0;color:white;}
+.quiz-box h3{font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:1rem;color:var(--green);}
+.quiz-q{font-size:0.95rem;margin-bottom:1.2rem;color:rgba(255,255,255,0.9);}
+.quiz-options{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:9px 15px;font-size:0.87rem;color:rgba(255,255,255,0.85);cursor:pointer;transition:background 0.2s;}
+.quiz-opt:hover{background:rgba(0,200,150,0.15);border-color:var(--green);}
+.quiz-opt.correct{background:rgba(0,200,150,0.25);border-color:var(--green);color:white;}
+.quiz-opt.wrong{background:rgba(252,129,129,0.2);border-color:#FC8181;}
+.quiz-fb{display:none;margin-top:1rem;padding:9px 13px;border-radius:8px;font-size:0.84rem;}
+.quiz-fb.show{display:block;}
+.quiz-fb.good{background:rgba(0,200,150,0.15);color:var(--green);border:1px solid rgba(0,200,150,0.3);}
+.quiz-fb.bad{background:rgba(252,129,129,0.15);color:#FC8181;border:1px solid rgba(252,129,129,0.3);}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px;height:fit-content;}
+.sb-card{background:white;border:1px solid var(--border);border-radius:14px;padding:1.4rem;margin-bottom:1.4rem;box-shadow:var(--shadow);}
+.sb-card h3{font-family:'Fraunces',serif;font-size:0.93rem;font-weight:700;color:var(--navy);margin-bottom:1rem;padding-bottom:0.7rem;border-bottom:1px solid var(--border);}
+.toc-list{list-style:none;}
+.toc-list li{margin-bottom:3px;}
+.toc-list a{text-decoration:none;color:var(--muted);font-size:0.81rem;display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:6px;transition:color 0.2s,background 0.2s;}
+.toc-list a:hover{color:var(--green-dark);background:var(--green-pale);}
+.toc-num{width:20px;height:20px;background:var(--bg);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;color:var(--muted);}
+.key-num{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
+.key-num .lbl{font-size:0.79rem;color:var(--muted);}
+.key-num .val{font-size:0.82rem;font-weight:700;color:var(--navy);}
+.val.up{color:var(--green);}
+.val.down{color:#FC8181;}
+
+/* ABOUT */
+#about{background:white;border-top:1px solid var(--border);}
+.about-inner{max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-inner h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;color:var(--navy);margin-bottom:1rem;letter-spacing:-0.5px;}
+.about-inner p{color:var(--slate);font-size:0.95rem;margin-bottom:1rem;line-height:1.75;}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.team-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;}
+.team-av{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:white;}
+.team-card h4{font-weight:700;color:var(--navy);font-size:0.88rem;}
+.team-card p{color:var(--muted);font-size:0.76rem;margin:0;}
+.about-values{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;}
+.val-item{display:flex;gap:12px;align-items:flex-start;}
+.val-icon{font-size:1.3rem;flex-shrink:0;}
+.val-item h4{font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:2px;}
+.val-item p{color:var(--muted);font-size:0.81rem;margin:0;}
+
+/* CONTACT */
+#contact{background:var(--navy);}
+.contact-inner{max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.contact-inner h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;color:white;margin-bottom:0.75rem;}
+.contact-inner>div>p{color:rgba(255,255,255,0.65);font-size:0.94rem;margin-bottom:1.5rem;}
+.contact-info{display:flex;flex-direction:column;gap:1.2rem;margin-top:0.5rem;}
+.ci{display:flex;align-items:flex-start;gap:14px;}
+.ci-icon{width:42px;height:42px;background:rgba(0,200,150,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.ci h4{font-weight:600;color:white;font-size:0.88rem;margin-bottom:2px;}
+.ci p{color:rgba(255,255,255,0.55);font-size:0.81rem;margin:0;}
+.contact-form{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:2rem;}
+.cf-group{margin-bottom:1.2rem;}
+.cf-group label{display:block;font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:6px;letter-spacing:0.3px;}
+.cf-group input,.cf-group textarea,.cf-group select{width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:9px;padding:10px 14px;font-size:0.88rem;color:white;}
+.cf-group input::placeholder,.cf-group textarea::placeholder{color:rgba(255,255,255,0.35);}
+.cf-group select option{color:var(--navy);background:white;}
+.cf-group input:focus,.cf-group textarea:focus,.cf-group select:focus{border-color:var(--green);}
+.cf-group textarea{resize:vertical;min-height:110px;}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.cf-btn{width:100%;background:var(--green);color:var(--navy);font-weight:700;padding:12px;border:none;border-radius:10px;font-size:0.94rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s,transform 0.2s;}
+.cf-btn:hover{background:#00dba7;transform:translateY(-1px);}
+
+/* FOOTER */
+footer{background:#060f1e;color:rgba(255,255,255,0.5);padding:3rem 2rem;text-align:center;}
+footer .f-logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:800;color:white;margin-bottom:8px;}
+footer .f-logo span{color:var(--green);}
+footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.footer-links a{color:rgba(255,255,255,0.45);font-size:0.81rem;text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--green);}
+.disclaimer{font-size:0.7rem;color:rgba(255,255,255,0.28);max-width:680px;margin:1.5rem auto 0;border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .layout,.about-inner,.contact-inner{grid-template-columns:1fr;}
+  .sidebar{position:static;}
+  .two-col,.three-col,.gloss-grid,.team-grid,.cf-row{grid-template-columns:1fr;}
+  nav ul{display:none;}
+  .sec-grid{grid-template-columns:1fr;}
+  .nav-search{max-width:200px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="top">
+  <a href="https://zinvestbm.onrender.com/" class="logo" target="_blank" rel="noopener">Z<span>invest</span></a>
+  <ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#learn">Learn</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#topics" class="nav-cta">Start Learning →</a></li>
+  </ul>
+  <div class="nav-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" id="nav-q" placeholder="Search topics…" autocomplete="off" oninput="doSearch(this.value,'nav-results')">
+    <div id="nav-results"></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">📈 Free Trading Education Hub</div>
+  <h1>Learn to Trade the <em>Smart Way</em> — From Zero</h1>
+  <p>150+ topics. No jargon. No experience needed. Stocks, indices, charts, options, futures, bonds — all explained simply.</p>
+  <div class="hero-btns">
+    <a href="#topics" class="btn-primary">Browse All Topics →</a>
+    <a href="#learn" class="btn-outline">Start Reading</a>
+  </div>
+  <div class="hero-stats">
+    <div><span class="stat-num">150+</span><div class="stat-lbl">Topics Covered</div></div>
+    <div><span class="stat-num">12</span><div class="stat-lbl">Major Sections</div></div>
+    <div><span class="stat-num">100%</span><div class="stat-lbl">Free to Read</div></div>
+    <div><span class="stat-num">0</span><div class="stat-lbl">Experience Needed</div></div>
+  </div>
+</section>
+
+<!-- TOPIC BROWSER -->
+<section id="topics">
+  <div class="section-label">Explore All Topics</div>
+  <h2>What Do You Want to Learn?</h2>
+  <p class="sub">Browse 150+ topics across 12 sections. Click any topic to jump straight to the explanation.</p>
+
+  <div class="search-hero-wrap">
+    <div class="search-hero">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="big-q" placeholder="Search: P/E ratio, candlestick, options, RSI, SIP, bonds…" autocomplete="off" oninput="doSearch(this.value,'big-results')">
+    </div>
+    <div id="big-results"></div>
+  </div>
+
+  <div class="filter-tabs" id="filter-tabs">
+    <div class="ftab active" onclick="filterSec('all',this)">All Sections</div>
+    <div class="ftab" onclick="filterSec('basics',this)">📘 Basics</div>
+    <div class="ftab" onclick="filterSec('indices',this)">📊 Indices</div>
+    <div class="ftab" onclick="filterSec('stocks',this)">🏢 Stocks</div>
+    <div class="ftab" onclick="filterSec('metrics',this)">🔢 Metrics</div>
+    <div class="ftab" onclick="filterSec('charts',this)">📉 Charts &amp; TA</div>
+    <div class="ftab" onclick="filterSec('derivatives',this)">⚙️ Derivatives</div>
+    <div class="ftab" onclick="filterSec('options',this)">🎯 Options</div>
+    <div class="ftab" onclick="filterSec('futures',this)">🔮 Futures</div>
+    <div class="ftab" onclick="filterSec('bonds',this)">📜 Bonds</div>
+    <div class="ftab" onclick="filterSec('mf',this)">🧺 MF &amp; ETF</div>
+    <div class="ftab" onclick="filterSec('risk',this)">🛡️ Risk</div>
+    <div class="ftab" onclick="filterSec('strategy',this)">♟️ Strategy</div>
+  </div>
+
+  <div class="sec-grid" id="sec-grid"></div>
+</section>
+
+<!-- ARTICLE CONTENT -->
+<div id="learn" class="container">
+  <div class="layout">
+    <main>
+      <div class="chapter">
+        <h2>Complete Trading Guide</h2>
+        <p class="intro-text">Welcome to ZInvest's comprehensive trading and investing education hub.</p>
+        <p>This resource provides 150+ topics covering everything from fundamental market basics to advanced trading strategies. Whether you're a complete beginner or looking to deepen your knowledge, you'll find clear, jargon-free explanations with practical examples.</p>
+      </div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-card">
+        <h3>📚 Jump to Section</h3>
+        <ul class="toc-list">
+          <li><a href="#ch-basics"><span class="toc-num">1</span>Market Basics</a></li>
+          <li><a href="#ch-indices"><span class="toc-num">2</span>Stock Indices</a></li>
+          <li><a href="#ch-stocks"><span class="toc-num">3</span>Stocks &amp; FA</a></li>
+          <li><a href="#ch-metrics"><span class="toc-num">4</span>Key Metrics</a></li>
+          <li><a href="#ch-charts"><span class="toc-num">5</span>Charts &amp; TA</a></li>
+          <li><a href="#ch-derivatives"><span class="toc-num">6</span>Derivatives</a></li>
+          <li><a href="#ch-options"><span class="toc-num">7</span>Options</a></li>
+          <li><a href="#ch-futures"><span class="toc-num">8</span>Futures</a></li>
+          <li><a href="#ch-bonds"><span class="toc-num">9</span>Bonds &amp; Debentures</a></li>
+          <li><a href="#ch-mf"><span class="toc-num">10</span>MF &amp; ETF</a></li>
+          <li><a href="#ch-risk"><span class="toc-num">11</span>Risk Management</a></li>
+          <li><a href="#ch-strategy"><span class="toc-num">12</span>Strategies</a></li>
+        </ul>
+      </div>
+
+      <div class="sb-card">
+        <h3>📡 Market Snapshot</h3>
+        <div class="key-num"><span class="lbl">NIFTY 50</span><span class="val up">22,419 ▲ +0.8%</span></div>
+        <div class="key-num"><span class="lbl">SENSEX</span><span class="val up">73,668 ▲ +0.7%</span></div>
+        <div class="key-num"><span class="lbl">NIFTY Bank</span><span class="val up">48,320 ▲ +0.5%</span></div>
+        <div class="key-num"><span class="lbl">India VIX</span><span class="val down">13.2 ▼</span></div>
+        <div class="key-num"><span class="lbl">USD / INR</span><span class="val">₹83.45</span></div>
+        <div class="key-num"><span class="lbl">Gold (10g)</span><span class="val up">₹73,200 ▲</span></div>
+        <div class="key-num"><span class="lbl">Crude Oil</span><span class="val down">$78.4 ▼</span></div>
+        <p style="font-size:0.68rem;color:var(--muted);margin-top:10px;margin-bottom:0;">* Indicative prices for illustration only</p>
+      </div>
+
+      <div class="sb-card" style="background:var(--navy);border-color:var(--navy);">
+        <h3 style="color:var(--green);border-color:rgba(255,255,255,0.1);">💬 Word of Wisdom</h3>
+        <p style="color:rgba(255,255,255,0.82);font-size:0.97rem;font-family:'Fraunces',serif;font-style:italic;line-height:1.55;margin-bottom:8px;">"The stock market is a device for transferring money from the impatient to the patient."</p>
+        <p style="color:rgba(255,255,255,0.35);font-size:0.72rem;margin:0;">— Warren Buffett</p>
+      </div>
+
+      <div class="sb-card">
+        <h3>⚠️ Top Beginner Mistakes</h3>
+        <ul style="list-style:none;font-size:0.82rem;color:var(--slate);">
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Buying based on tips &amp; rumours</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ No stop-loss set before entering</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Panic selling in market corrections</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Jumping into F&amp;O without preparation</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Investing emergency fund money</li>
+          <li style="padding:6px 0;">❌ Checking portfolio 20× per day</li>
+        </ul>
+      </div>
+
+      <div class="sb-card">
+        <h3>🛠️ Free Learning Tools</h3>
+        <ul style="list-style:none;font-size:0.82rem;color:var(--slate);">
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">📊 <strong>Screener.in</strong> — Stock financials</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">📈 <strong>TradingView</strong> — Charts &amp; analysis</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">📱 <strong>Zerodha Varsity</strong> — Free courses</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">📰 <strong>MoneyControl</strong> — Market news</li>
+          <li style="padding:6px 0;">🧾 <strong>NSE India</strong> — Official data</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Z<span>invest</span></div>
+  <p>Free trading and investing education for everyone. Learn the fundamentals, master the strategies, and build wealth.</p>
+  <div class="footer-links">
+    <a href="#top">Home</a>
+    <a href="#topics">Topics</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="disclaimer">
+    This educational content is for informational purposes only and should not be considered as financial advice. Always consult with a qualified financial advisor before making investment decisions. Past performance is not indicative of future results.
+  </div>
+</footer>
+
+<script>
+// Search functionality
+function doSearch(query, resultId) {
+  const results = document.getElementById(resultId);
+  if (!query.trim()) {
+    results.style.display = 'none';
+    return;
+  }
+  results.style.display = 'block';
+}
+
+// Filter functionality
+function filterSec(sec, btn) {
+  const blocks = document.querySelectorAll('.sec-block');
+  const tabs = document.querySelectorAll('.ftab');
+  
+  tabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  
+  blocks.forEach(block => {
+    if (sec === 'all' || block.dataset.sec === sec) {
+      block.style.display = 'block';
+    } else {
+      block.style.display = 'none';
+    }
+  });
+}
+
+// Quiz answer checker
+function qa(el, isCorrect, qId) {
+  const options = document.querySelectorAll(`#${qId} .quiz-opt`);
+  const feedback = document.getElementById(`${qId}-fb`);
+  
+  options.forEach(opt => {
+    opt.onclick = null;
+    opt.style.pointerEvents = 'none';
+  });
+  
+  if (isCorrect) {
+    el.classList.add('correct');
+    feedback.classList.add('show', 'good');
+    feedback.textContent = '✓ Correct! Well done.';
+  } else {
+    el.classList.add('wrong');
+    feedback.classList.add('show', 'bad');
+    feedback.textContent = '✗ Not quite. Review the content and try again.';
+  }
+}
+</script>
+
+</body>
+</html>
