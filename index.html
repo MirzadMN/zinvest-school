@@ -1,276 +1,868 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZInvest — Learn Trading From Scratch</title>
+<title>ZInvest School — Learn Trading From Scratch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--green:#00C896;--green-dark:#00A47A;--green-pale:#E8FBF5;--navy:#0B1D35;--navy-mid:#1A3352;--slate:#4A5568;--muted:#718096;--border:#E2E8F0;--bg:#FAFBFD;--white:#fff;--amber:#F6AD55;--red:#FC8181;--blue:#63B3ED;--shadow:0 2px 12px rgba(0,0,0,0.06);--shadow-lg:0 8px 32px rgba(0,0,0,0.1);}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--navy);line-height:1.7;}
+/* ── THEME VARIABLES ── */
+[data-theme="dark"] {
+  --bg: #08080c;
+  --bg2: #0e0e14;
+  --bg3: #111118;
+  --surface: rgba(255,255,255,0.03);
+  --surface2: rgba(255,255,255,0.05);
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.11);
+  --text: #f0ece8;
+  --text2: #c8c3bd;
+  --muted: #7a7670;
+  --accent: #e03535;
+  --accent-dim: rgba(224,53,53,0.18);
+  --accent-border: rgba(224,53,53,0.28);
+  --green: #1fbf75;
+  --green-pale: rgba(31,191,117,0.12);
+  --amber: #e0953a;
+  --amber-pale: rgba(224,149,58,0.12);
+  --blue: #4a9ede;
+  --blue-pale: rgba(74,158,222,0.12);
+  --purple: #9b6dde;
+  --card-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  --nav-bg: rgba(8,8,12,0.82);
+  --toggle-bg: rgba(255,255,255,0.06);
+  --toggle-knob: #e03535;
+  --glow-color: rgba(224,53,53,0.13);
+  --scrollbar-thumb: rgba(224,53,53,0.4);
+}
+[data-theme="light"] {
+  --bg: #f5f3ef;
+  --bg2: #ede9e3;
+  --bg3: #ffffff;
+  --surface: rgba(0,0,0,0.03);
+  --surface2: rgba(0,0,0,0.05);
+  --border: rgba(0,0,0,0.09);
+  --border2: rgba(0,0,0,0.14);
+  --text: #1a1512;
+  --text2: #3a342e;
+  --muted: #8a8480;
+  --accent: #c42020;
+  --accent-dim: rgba(196,32,32,0.1);
+  --accent-border: rgba(196,32,32,0.25);
+  --green: #14934f;
+  --green-pale: rgba(20,147,79,0.1);
+  --amber: #c27520;
+  --amber-pale: rgba(194,117,32,0.1);
+  --blue: #1b6eb5;
+  --blue-pale: rgba(27,110,181,0.1);
+  --purple: #6b3db5;
+  --card-shadow: 0 4px 24px rgba(0,0,0,0.1);
+  --nav-bg: rgba(245,243,239,0.9);
+  --toggle-bg: rgba(0,0,0,0.08);
+  --toggle-knob: #c42020;
+  --glow-color: rgba(196,32,32,0.06);
+  --scrollbar-thumb: rgba(196,32,32,0.3);
+}
 
-/* NAV */
-nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem;}
-.logo{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:800;color:var(--navy);letter-spacing:-0.5px;text-decoration:none;flex-shrink:0;}
-.logo span{color:var(--green);}
-nav ul{list-style:none;display:flex;gap:0.1rem;align-items:center;flex-wrap:nowrap;}
-nav ul a{text-decoration:none;color:var(--slate);font-size:0.87rem;font-weight:500;padding:6px 11px;border-radius:7px;transition:background 0.2s,color 0.2s;white-space:nowrap;}
-nav ul a:hover{background:var(--green-pale);color:var(--green-dark);}
-.nav-cta{background:var(--navy)!important;color:#fff!important;}
-.nav-cta:hover{background:var(--green-dark)!important;color:#fff!important;}
-.nav-search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:24px;padding:6px 14px;flex:1;max-width:280px;transition:box-shadow 0.2s;position:relative;}
-.nav-search:focus-within{box-shadow:0 0 0 3px rgba(0,200,150,0.2);border-color:var(--green);}
-.nav-search input{border:none;background:transparent;font-size:0.84rem;color:var(--navy);outline:none;width:100%;font-family:'DM Sans',sans-serif;}
-.nav-search input::placeholder{color:var(--muted);}
-#nav-results{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);z-index:300;max-height:360px;overflow-y:auto;}
+/* ── BASE ── */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--scrollbar-thumb); border-radius:3px; }
 
-/* SEARCH RESULTS */
-.sr-item{display:flex;align-items:flex-start;gap:10px;padding:10px 15px;cursor:pointer;border-bottom:1px solid var(--border);text-decoration:none;transition:background 0.15s;}
-.sr-item:last-child{border-bottom:none;}
-.sr-item:hover{background:var(--green-pale);}
-.sr-tag{font-size:0.68rem;color:var(--green-dark);font-weight:700;background:var(--green-pale);padding:2px 8px;border-radius:10px;flex-shrink:0;margin-top:3px;}
-.sr-name{font-size:0.88rem;color:var(--navy);font-weight:500;}
-.sr-desc{font-size:0.76rem;color:var(--muted);margin-top:1px;}
-.sr-empty{padding:1.4rem;text-align:center;color:var(--muted);font-size:0.88rem;}
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+  position:relative;
+  transition:background 0.3s, color 0.3s;
+}
 
-/* HERO */
-.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 55%,#0F3460 100%);color:white;padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(0,200,150,0.14) 0%,transparent 60%);}
-.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,200,150,0.18);border:1px solid rgba(0,200,150,0.4);color:var(--green);font-size:0.76rem;font-weight:700;padding:5px 14px;border-radius:20px;margin-bottom:1.5rem;letter-spacing:0.5px;text-transform:uppercase;position:relative;}
-.hero h1{font-family:'Fraunces',serif;font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1.15;max-width:720px;margin:0 auto 1.2rem;letter-spacing:-1px;position:relative;}
-.hero h1 em{font-style:italic;color:var(--green);}
-.hero p{font-size:1.05rem;color:rgba(255,255,255,0.72);max-width:500px;margin:0 auto 2.5rem;position:relative;}
-.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;}
-.btn-primary{background:var(--green);color:var(--navy);font-weight:700;padding:13px 30px;border-radius:10px;text-decoration:none;font-size:0.93rem;transition:transform 0.2s,background 0.2s;}
-.btn-primary:hover{background:#00dba7;transform:translateY(-2px);}
-.btn-outline{border:1.5px solid rgba(255,255,255,0.3);color:white;padding:13px 30px;border-radius:10px;text-decoration:none;font-size:0.93rem;transition:border-color 0.2s,background 0.2s;}
-.btn-outline:hover{border-color:var(--green);background:rgba(0,200,150,0.08);}
-.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap;position:relative;}
-.stat-num{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:800;color:var(--green);display:block;}
-.stat-lbl{font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:2px;}
+/* noise overlay */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:0.025;
+  pointer-events:none;
+  z-index:0;
+}
 
-/* TOPIC BROWSER */
-#topics{background:white;border-bottom:1px solid var(--border);padding:3rem 2rem;}
-.section-label{text-align:center;font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dark);margin-bottom:8px;}
-#topics h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;text-align:center;margin-bottom:0.5rem;color:var(--navy);}
-#topics .sub{text-align:center;color:var(--muted);font-size:0.95rem;margin-bottom:2.5rem;}
-.search-hero-wrap{max-width:620px;margin:0 auto 2.5rem;position:relative;}
-.search-hero{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:10px 18px;transition:box-shadow 0.2s,border-color 0.2s;}
-.search-hero:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(0,200,150,0.15);}
-.search-hero input{flex:1;border:none;background:transparent;font-size:1rem;outline:none;font-family:'DM Sans',sans-serif;color:var(--navy);}
-.search-hero input::placeholder{color:var(--muted);}
-#big-results{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);z-index:300;max-height:400px;overflow-y:auto;}
-.filter-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
-.ftab{padding:7px 15px;border-radius:20px;border:1px solid var(--border);font-size:0.81rem;font-weight:600;cursor:pointer;background:white;color:var(--slate);transition:all 0.2s;}
-.ftab:hover,.ftab.active{background:var(--navy);color:white;border-color:var(--navy);}
-.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto;}
-.sec-block{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:white;transition:box-shadow 0.2s;}
-.sec-block:hover{box-shadow:var(--shadow-lg);}
-.sec-header{padding:1rem 1.25rem;background:var(--navy);display:flex;align-items:center;gap:10px;}
-.sec-icon{font-size:1.3rem;}
-.sec-header h3{font-family:'Fraunces',serif;font-weight:700;color:white;font-size:1rem;}
-.sec-header .cnt{margin-left:auto;background:var(--green);color:var(--navy);font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:10px;flex-shrink:0;}
-.topic-list{padding:0.5rem 0;}
-.topic-item{display:flex;align-items:center;gap:10px;padding:7px 1.25rem;cursor:pointer;transition:background 0.15s;text-decoration:none;color:var(--slate);font-size:0.86rem;}
-.topic-item:hover{background:var(--green-pale);color:var(--green-dark);}
-.topic-item .dot{width:6px;height:6px;border-radius:50%;background:var(--border);flex-shrink:0;}
-.topic-item:hover .dot{background:var(--green);}
-.topic-item .lvl{margin-left:auto;font-size:0.66rem;font-weight:700;padding:1px 7px;border-radius:8px;flex-shrink:0;}
-.lvl-b{background:#E8FBF5;color:var(--green-dark);}
-.lvl-i{background:#EBF8FF;color:#2B6CB0;}
-.lvl-a{background:#FAF5FF;color:#6B46C1;}
+/* ambient glow */
+.glow {
+  position:fixed;
+  width:700px; height:700px;
+  background:radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+  filter:blur(100px);
+  top:5%; left:50%;
+  transform:translateX(-50%);
+  z-index:0;
+  pointer-events:none;
+}
 
-/* ARTICLE */
-.container{max-width:1200px;margin:0 auto;padding:0 2rem;}
-.layout{display:grid;grid-template-columns:1fr 300px;gap:2.5rem;padding:3rem 0;}
-.chapter{background:white;border:1px solid var(--border);border-radius:16px;padding:2.5rem;margin-bottom:2rem;box-shadow:var(--shadow);}
-.chapter-num{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--green);font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:1rem;}
-.chapter h2{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:800;color:var(--navy);margin-bottom:0.4rem;letter-spacing:-0.4px;}
-.chapter .intro-text{color:var(--slate);font-size:1rem;margin-bottom:1.5rem;}
-.chapter p{color:var(--slate);font-size:0.94rem;margin-bottom:1rem;line-height:1.75;}
-.chapter h3{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin:1.6rem 0 0.6rem;}
-.chapter ul{padding-left:1.5rem;color:var(--slate);font-size:0.93rem;margin:0.8rem 0;}
-.chapter ul li{margin-bottom:5px;}
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; width:100%;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 48px;
+  z-index:200;
+  border-bottom:1px solid var(--border);
+  background:var(--nav-bg);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  gap:1rem;
+  transition:background 0.3s;
+}
 
-/* BOXES */
-.card{background:white;border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.2rem;box-shadow:var(--shadow);transition:box-shadow 0.2s,transform 0.2s;}
-.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
-.card h3{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;}
-.card p{color:var(--slate);font-size:0.9rem;line-height:1.7;}
-.def-box{background:var(--green-pale);border-left:4px solid var(--green);border-radius:0 10px 10px 0;padding:1.1rem 1.4rem;margin:1.4rem 0;}
-.def-box .def-label{font-size:0.66rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green-dark);margin-bottom:4px;}
-.def-box p{color:var(--navy);font-size:0.92rem;margin:0;}
-.tip-box{background:#FFF8E6;border:1px solid #F6AD55;border-radius:10px;padding:1.1rem 1.4rem;margin:1.4rem 0;display:flex;gap:12px;}
-.tip-box p{color:#744210;font-size:0.87rem;margin:0;}
-.tip-box strong{color:#744210;font-size:0.82rem;display:block;margin-bottom:3px;}
-.warn-box{background:#FFF5F5;border:1px solid #FC8181;border-radius:10px;padding:1.1rem 1.4rem;margin:1.4rem 0;display:flex;gap:12px;}
-.warn-box p{color:#742A2A;font-size:0.87rem;margin:0;}
-.warn-box strong{color:#742A2A;display:block;margin-bottom:3px;}
-.tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+.logo {
+  text-decoration:none;
+  color:var(--text);
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.75rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  flex-shrink:0;
+}
+.logo span { color:var(--accent); }
 
-/* STEPS */
-.steps{margin:1.5rem 0;}
-.step{display:flex;gap:1.2rem;margin-bottom:1.2rem;align-items:flex-start;}
-.step-num{width:34px;height:34px;background:var(--navy);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;margin-top:2px;}
-.step-body h4{font-weight:600;color:var(--navy);margin-bottom:2px;font-size:0.93rem;}
-.step-body p{color:var(--slate);font-size:0.87rem;margin:0;}
+nav ul {
+  list-style:none;
+  display:flex; align-items:center; gap:6px;
+  flex-wrap:nowrap;
+}
+nav ul a {
+  text-decoration:none;
+  color:var(--muted);
+  text-transform:uppercase;
+  font-size:.72rem;
+  letter-spacing:.18em;
+  padding:6px 10px;
+  border-radius:6px;
+  transition:.25s ease;
+  white-space:nowrap;
+}
+nav ul a:hover { color:var(--text); background:var(--surface2); }
 
-/* GRIDS */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0;}
-.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0;}
-.factor-card{border:1px solid var(--border);border-radius:12px;padding:1.1rem;background:var(--bg);}
-.factor-card .fi{font-size:1.4rem;margin-bottom:6px;}
-.factor-card h4{font-weight:600;color:var(--navy);font-size:0.88rem;margin-bottom:3px;}
-.factor-card p{color:var(--muted);font-size:0.79rem;margin:0;line-height:1.5;}
+/* search in nav */
+.nav-search {
+  display:flex; align-items:center; gap:8px;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:24px;
+  padding:6px 14px;
+  flex:1; max-width:260px;
+  transition:border-color 0.2s, box-shadow 0.2s;
+  position:relative;
+}
+.nav-search:focus-within {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-dim);
+}
+.nav-search input {
+  border:none; background:transparent;
+  font-size:.82rem; color:var(--text);
+  outline:none; width:100%;
+  font-family:'DM Sans',sans-serif;
+}
+.nav-search input::placeholder { color:var(--muted); }
+#nav-results {
+  display:none;
+  position:absolute; top:calc(100% + 8px); left:0; right:0;
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  box-shadow:var(--card-shadow);
+  z-index:300; max-height:360px; overflow-y:auto;
+}
 
-/* TABLES */
-.data-table{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:0.86rem;}
-.data-table th{background:var(--navy);color:white;padding:9px 13px;text-align:left;font-weight:600;font-size:0.78rem;}
-.data-table th:first-child{border-radius:8px 0 0 0;}
-.data-table th:last-child{border-radius:0 8px 0 0;}
-.data-table td{padding:9px 13px;border-bottom:1px solid var(--border);color:var(--slate);}
-.data-table tr:hover td{background:#F7FAFC;}
-.metrics-table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:0.84rem;}
-.metrics-table th{background:#F7FAFC;color:var(--navy);padding:9px 12px;text-align:left;font-weight:700;border-bottom:2px solid var(--border);}
-.metrics-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--slate);}
-.metrics-table tr:hover td{background:#F7FAFC;}
-.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:0.68rem;font-weight:600;}
-.badge-g{background:var(--green-pale);color:var(--green-dark);}
-.badge-a{background:#FFFBEB;color:#92400E;border:1px solid #F6AD55;}
-.badge-b{background:#EBF8FF;color:#2B6CB0;}
-.badge-r{background:#FFF5F5;color:#742A2A;border:1px solid #FC8181;}
+/* theme toggle */
+.theme-toggle {
+  display:flex; align-items:center; gap:8px;
+  flex-shrink:0;
+  cursor:pointer;
+  background:var(--toggle-bg);
+  border:1px solid var(--border2);
+  border-radius:20px;
+  padding:6px 12px;
+  transition:background 0.2s, border-color 0.2s;
+}
+.theme-toggle:hover { border-color:var(--accent); }
+.theme-toggle .t-icon { font-size:.9rem; }
+.theme-toggle .t-label {
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
 
-/* GLOSSARY */
-.gloss-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.4rem 0;}
-.gloss-item{background:white;border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;}
-.gloss-item dt{font-weight:700;color:var(--navy);font-size:0.91rem;margin-bottom:3px;}
-.gloss-item dd{color:var(--muted);font-size:0.81rem;margin:0;}
+/* search results */
+.sr-item {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:10px 15px; cursor:pointer;
+  border-bottom:1px solid var(--border);
+  text-decoration:none;
+  transition:background 0.15s;
+}
+.sr-item:last-child { border-bottom:none; }
+.sr-item:hover { background:var(--accent-dim); }
+.sr-tag {
+  font-size:.66rem; color:var(--accent); font-weight:700;
+  background:var(--accent-dim);
+  padding:2px 8px; border-radius:10px;
+  flex-shrink:0; margin-top:3px;
+  white-space:nowrap;
+}
+.sr-name { font-size:.86rem; color:var(--text); font-weight:500; }
+.sr-desc { font-size:.74rem; color:var(--muted); margin-top:1px; }
+.sr-empty { padding:1.2rem; text-align:center; color:var(--muted); font-size:.86rem; }
 
-/* QUIZ */
-.quiz-box{background:linear-gradient(135deg,var(--navy) 0%,#1a3a5c 100%);border-radius:16px;padding:2rem;margin:2rem 0;color:white;}
-.quiz-box h3{font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:1rem;color:var(--green);}
-.quiz-q{font-size:0.95rem;margin-bottom:1.2rem;color:rgba(255,255,255,0.9);}
-.quiz-options{display:flex;flex-direction:column;gap:8px;}
-.quiz-opt{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:9px 15px;font-size:0.87rem;color:rgba(255,255,255,0.85);cursor:pointer;transition:background 0.2s,border-color 0.2s;}
-.quiz-opt:hover{background:rgba(0,200,150,0.15);border-color:var(--green);}
-.quiz-opt.correct{background:rgba(0,200,150,0.25);border-color:var(--green);color:white;}
-.quiz-opt.wrong{background:rgba(252,129,129,0.2);border-color:#FC8181;}
-.quiz-fb{display:none;margin-top:1rem;padding:9px 13px;border-radius:8px;font-size:0.84rem;}
-.quiz-fb.show{display:block;}
-.quiz-fb.good{background:rgba(0,200,150,0.15);color:var(--green);border:1px solid rgba(0,200,150,0.3);}
-.quiz-fb.bad{background:rgba(252,129,129,0.15);color:#FC8181;border:1px solid rgba(252,129,129,0.3);}
+/* ── HERO ── */
+.hero {
+  padding:160px 2rem 80px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--accent-dim);
+  border:1px solid var(--accent-border);
+  color:var(--accent);
+  font-size:.72rem; font-weight:600;
+  padding:5px 14px; border-radius:20px;
+  margin-bottom:1.5rem;
+  letter-spacing:.5px; text-transform:uppercase;
+}
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  font-weight:600;
+  line-height:1.1;
+  max-width:820px;
+  margin:0 auto 1.2rem;
+  letter-spacing:.03em;
+  color:var(--text);
+}
+.hero h1 em { font-style:italic; color:var(--accent); }
+.hero p {
+  font-size:1rem;
+  color:var(--muted);
+  max-width:500px;
+  margin:0 auto 2.5rem;
+  letter-spacing:.02em;
+}
+.hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+.btn-primary {
+  background:var(--accent);
+  color:#fff;
+  font-weight:600;
+  padding:13px 30px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:.88rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  transition:transform 0.2s, opacity 0.2s;
+}
+.btn-primary:hover { opacity:.88; transform:translateY(-2px); }
+.btn-outline {
+  border:1px solid var(--border2);
+  color:var(--text);
+  padding:13px 30px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:.88rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  transition:border-color 0.2s, background 0.2s;
+}
+.btn-outline:hover { border-color:var(--accent); background:var(--accent-dim); }
+.hero-stats {
+  display:flex; justify-content:center; gap:3rem;
+  margin-top:3.5rem;
+  padding-top:2.5rem;
+  border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.stat-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem; font-weight:700;
+  color:var(--accent); display:block;
+}
+.stat-lbl { font-size:.72rem; color:var(--muted); margin-top:2px; letter-spacing:.1em; text-transform:uppercase; }
 
-/* SIDEBAR */
-.sidebar{position:sticky;top:84px;height:fit-content;}
-.sb-card{background:white;border:1px solid var(--border);border-radius:14px;padding:1.4rem;margin-bottom:1.4rem;box-shadow:var(--shadow);}
-.sb-card h3{font-family:'Fraunces',serif;font-size:0.93rem;font-weight:700;color:var(--navy);margin-bottom:1rem;padding-bottom:0.7rem;border-bottom:1px solid var(--border);}
-.toc-list{list-style:none;}
-.toc-list li{margin-bottom:3px;}
-.toc-list a{text-decoration:none;color:var(--muted);font-size:0.81rem;display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:6px;transition:color 0.2s,background 0.2s;}
-.toc-list a:hover{color:var(--green-dark);background:var(--green-pale);}
-.toc-num{width:20px;height:20px;background:var(--bg);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;color:var(--muted);flex-shrink:0;}
-.key-num{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
-.key-num .lbl{font-size:0.79rem;color:var(--muted);}
-.key-num .val{font-size:0.82rem;font-weight:700;color:var(--navy);}
-.val.up{color:var(--green);}
-.val.down{color:#FC8181;}
+/* ── TOPIC BROWSER ── */
+#topics {
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:4rem 2rem;
+  position:relative; z-index:1;
+}
+.section-label {
+  text-align:center;
+  font-size:.68rem; font-weight:600;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:8px;
+}
+#topics h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.6rem; font-weight:600;
+  text-align:center; margin-bottom:.5rem;
+  color:var(--text); letter-spacing:.03em;
+}
+#topics .sub { text-align:center; color:var(--muted); font-size:.9rem; margin-bottom:2.5rem; letter-spacing:.02em; }
 
-/* ABOUT */
-#about{background:white;border-top:1px solid var(--border);}
-.about-inner{max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-.about-inner h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;color:var(--navy);margin-bottom:1rem;letter-spacing:-0.5px;}
-.about-inner p{color:var(--slate);font-size:0.95rem;margin-bottom:1rem;line-height:1.75;}
-.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-.team-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;}
-.team-av{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:white;}
-.team-card h4{font-weight:700;color:var(--navy);font-size:0.88rem;}
-.team-card p{color:var(--muted);font-size:0.76rem;margin:0;}
-.about-values{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;}
-.val-item{display:flex;gap:12px;align-items:flex-start;}
-.val-icon{font-size:1.3rem;flex-shrink:0;}
-.val-item h4{font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:2px;}
-.val-item p{color:var(--muted);font-size:0.81rem;margin:0;}
+.search-hero-wrap { max-width:620px; margin:0 auto 2.5rem; position:relative; }
+.search-hero {
+  display:flex; align-items:center; gap:10px;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:12px; padding:11px 18px;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.search-hero:focus-within {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-dim);
+}
+.search-hero input {
+  flex:1; border:none; background:transparent;
+  font-size:.95rem; outline:none;
+  font-family:'DM Sans',sans-serif; color:var(--text);
+}
+.search-hero input::placeholder { color:var(--muted); }
+#big-results {
+  display:none;
+  position:absolute; top:calc(100% + 8px); left:0; right:0;
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  box-shadow:var(--card-shadow);
+  z-index:300; max-height:400px; overflow-y:auto;
+}
 
-/* CONTACT */
-#contact{background:var(--navy);}
-.contact-inner{max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
-.contact-inner h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;color:white;margin-bottom:0.75rem;}
-.contact-inner>div>p{color:rgba(255,255,255,0.65);font-size:0.94rem;margin-bottom:1.5rem;}
-.contact-info{display:flex;flex-direction:column;gap:1.2rem;margin-top:0.5rem;}
-.ci{display:flex;align-items:flex-start;gap:14px;}
-.ci-icon{width:42px;height:42px;background:rgba(0,200,150,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
-.ci h4{font-weight:600;color:white;font-size:0.88rem;margin-bottom:2px;}
-.ci p{color:rgba(255,255,255,0.55);font-size:0.81rem;margin:0;}
-.contact-form{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:2rem;}
-.cf-group{margin-bottom:1.2rem;}
-.cf-group label{display:block;font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:6px;letter-spacing:0.3px;}
-.cf-group input,.cf-group textarea,.cf-group select{width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:9px;padding:10px 14px;font-size:0.88rem;color:white;outline:none;font-family:'DM Sans',sans-serif;transition:border-color 0.2s;}
-.cf-group input::placeholder,.cf-group textarea::placeholder{color:rgba(255,255,255,0.35);}
-.cf-group select option{color:var(--navy);background:white;}
-.cf-group input:focus,.cf-group textarea:focus,.cf-group select:focus{border-color:var(--green);}
-.cf-group textarea{resize:vertical;min-height:110px;}
-.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-.cf-btn{width:100%;background:var(--green);color:var(--navy);font-weight:700;padding:12px;border:none;border-radius:10px;font-size:0.94rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s,transform 0.2s;}
-.cf-btn:hover{background:#00dba7;transform:translateY(-1px);}
+.filter-tabs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:2rem; }
+.ftab {
+  padding:6px 14px; border-radius:20px;
+  border:1px solid var(--border2);
+  font-size:.72rem; font-weight:600;
+  cursor:pointer; background:transparent;
+  color:var(--muted);
+  letter-spacing:.08em; text-transform:uppercase;
+  transition:all 0.2s;
+}
+.ftab:hover,.ftab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
 
-/* FOOTER */
-footer{background:#060f1e;color:rgba(255,255,255,0.5);padding:3rem 2rem;text-align:center;}
-footer .f-logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:800;color:white;margin-bottom:8px;}
-footer .f-logo span{color:var(--green);}
-footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
-.footer-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
-.footer-links a{color:rgba(255,255,255,0.45);font-size:0.81rem;text-decoration:none;transition:color 0.2s;}
-.footer-links a:hover{color:var(--green);}
-.disclaimer{font-size:0.7rem;color:rgba(255,255,255,0.28);max-width:680px;margin:1.5rem auto 0;border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;}
+.sec-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.5rem;
+  max-width:1200px; margin:0 auto;
+}
+.sec-block {
+  border:1px solid var(--border);
+  border-radius:18px; overflow:hidden;
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  transition:box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+}
+.sec-block:hover {
+  border-color:var(--accent-border);
+  transform:translateY(-3px);
+  box-shadow:0 12px 40px rgba(0,0,0,0.35);
+}
+.sec-header {
+  padding:.9rem 1.2rem;
+  background:rgba(255,255,255,0.03);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:10px;
+}
+[data-theme="light"] .sec-header { background:rgba(0,0,0,0.03); }
+.sec-icon { font-size:1.2rem; }
+.sec-header h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600; color:var(--text); font-size:1rem;
+  letter-spacing:.04em;
+}
+.sec-header .cnt {
+  margin-left:auto;
+  background:var(--accent-dim);
+  color:var(--accent);
+  font-size:.64rem; font-weight:700;
+  padding:2px 8px; border-radius:10px; flex-shrink:0;
+  letter-spacing:.08em;
+}
+.topic-list { padding:.4rem 0; }
+.topic-item {
+  display:flex; align-items:center; gap:10px;
+  padding:7px 1.2rem;
+  cursor:pointer; transition:background 0.15s;
+  text-decoration:none; color:var(--text2); font-size:.84rem;
+}
+.topic-item:hover { background:var(--accent-dim); color:var(--text); }
+.topic-item .dot {
+  width:5px; height:5px; border-radius:50%;
+  background:var(--border2); flex-shrink:0;
+}
+.topic-item:hover .dot { background:var(--accent); }
+.topic-item .lvl {
+  margin-left:auto; font-size:.63rem; font-weight:700;
+  padding:1px 7px; border-radius:8px; flex-shrink:0;
+  letter-spacing:.06em;
+}
+.lvl-b { background:var(--green-pale); color:var(--green); }
+.lvl-i { background:var(--blue-pale); color:var(--blue); }
+.lvl-a { background:rgba(155,109,222,0.12); color:var(--purple); }
 
-/* RESPONSIVE */
+/* ── MAIN ARTICLE LAYOUT ── */
+.container { max-width:1200px; margin:0 auto; padding:0 2rem; position:relative; z-index:1; }
+.layout { display:grid; grid-template-columns:1fr 300px; gap:2.5rem; padding:3rem 0; }
+
+.chapter {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:2.5rem;
+  margin-bottom:2rem;
+  box-shadow:var(--card-shadow);
+  backdrop-filter:blur(10px);
+  transition:border-color 0.25s;
+}
+.chapter:hover { border-color:var(--border2); }
+.chapter-num {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--accent-dim);
+  color:var(--accent);
+  border:1px solid var(--accent-border);
+  font-size:.66rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase;
+  padding:4px 13px; border-radius:20px; margin-bottom:1rem;
+}
+.chapter h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem; font-weight:600;
+  color:var(--text); margin-bottom:.4rem;
+  letter-spacing:.02em;
+}
+.chapter .intro-text { color:var(--muted); font-size:.98rem; margin-bottom:1.5rem; }
+.chapter p { color:var(--text2); font-size:.93rem; margin-bottom:1rem; line-height:1.8; }
+.chapter h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem; font-weight:600;
+  color:var(--text); margin:1.8rem 0 .6rem;
+  letter-spacing:.02em;
+}
+.chapter ul { padding-left:1.5rem; color:var(--text2); font-size:.91rem; margin:.8rem 0; }
+.chapter ul li { margin-bottom:5px; }
+
+/* boxes */
+.def-box {
+  background:rgba(224,53,53,0.06);
+  border-left:3px solid var(--accent);
+  border-radius:0 10px 10px 0;
+  padding:1.1rem 1.4rem; margin:1.4rem 0;
+}
+[data-theme="light"] .def-box { background:rgba(196,32,32,0.06); }
+.def-box .def-label {
+  font-size:.62rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:4px;
+}
+.def-box p { color:var(--text); font-size:.91rem; margin:0; }
+
+.tip-box {
+  background:var(--amber-pale);
+  border:1px solid rgba(224,149,58,0.25);
+  border-radius:10px; padding:1.1rem 1.4rem;
+  margin:1.4rem 0; display:flex; gap:12px;
+}
+.tip-box p { color:var(--text2); font-size:.86rem; margin:0; }
+.tip-box strong { color:var(--amber); font-size:.8rem; display:block; margin-bottom:3px; }
+.tip-icon { font-size:1.05rem; flex-shrink:0; margin-top:2px; }
+
+.warn-box {
+  background:rgba(224,53,53,0.06);
+  border:1px solid var(--accent-border);
+  border-radius:10px; padding:1.1rem 1.4rem;
+  margin:1.4rem 0; display:flex; gap:12px;
+}
+.warn-box p { color:var(--text2); font-size:.86rem; margin:0; }
+.warn-box strong { color:var(--accent); display:block; margin-bottom:3px; }
+
+/* steps */
+.steps { margin:1.5rem 0; }
+.step { display:flex; gap:1.2rem; margin-bottom:1.2rem; align-items:flex-start; }
+.step-num {
+  width:32px; height:32px;
+  background:var(--accent);
+  color:#fff; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:.78rem; flex-shrink:0; margin-top:2px;
+}
+.step-body h4 { font-weight:600; color:var(--text); margin-bottom:2px; font-size:.91rem; }
+.step-body p { color:var(--text2); font-size:.85rem; margin:0; }
+
+/* grids */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.2rem 0; }
+.three-col { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.2rem 0; }
+.factor-card {
+  border:1px solid var(--border);
+  border-radius:12px; padding:1.1rem;
+  background:var(--surface2);
+  transition:border-color 0.2s;
+}
+.factor-card:hover { border-color:var(--accent-border); }
+.factor-card .fi { font-size:1.3rem; margin-bottom:6px; }
+.factor-card h4 { font-weight:600; color:var(--text); font-size:.86rem; margin-bottom:3px; }
+.factor-card p { color:var(--muted); font-size:.78rem; margin:0; line-height:1.5; }
+
+/* tables */
+.data-table { width:100%; border-collapse:collapse; margin:1.4rem 0; font-size:.84rem; }
+.data-table th {
+  background:var(--accent);
+  color:#fff; padding:9px 13px;
+  text-align:left; font-weight:600; font-size:.76rem;
+  letter-spacing:.05em;
+}
+.data-table th:first-child { border-radius:8px 0 0 0; }
+.data-table th:last-child { border-radius:0 8px 0 0; }
+.data-table td { padding:9px 13px; border-bottom:1px solid var(--border); color:var(--text2); }
+.data-table tr:hover td { background:var(--surface2); }
+
+.metrics-table { width:100%; border-collapse:collapse; margin:1.2rem 0; font-size:.82rem; }
+.metrics-table th {
+  background:var(--surface2); color:var(--text);
+  padding:9px 12px; text-align:left;
+  font-weight:600; border-bottom:1px solid var(--border2);
+  letter-spacing:.05em; font-size:.76rem; text-transform:uppercase;
+}
+.metrics-table td { padding:9px 12px; border-bottom:1px solid var(--border); color:var(--text2); }
+.metrics-table tr:hover td { background:var(--surface2); }
+
+.badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:.66rem; font-weight:700; letter-spacing:.06em; }
+.badge-g { background:var(--green-pale); color:var(--green); }
+.badge-a { background:var(--amber-pale); color:var(--amber); }
+.badge-b { background:var(--blue-pale); color:var(--blue); }
+.badge-r { background:rgba(224,53,53,0.12); color:var(--accent); }
+
+/* glossary */
+.gloss-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.4rem 0; }
+.gloss-item {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px; padding:1rem 1.2rem;
+  transition:border-color 0.2s;
+}
+.gloss-item:hover { border-color:var(--accent-border); }
+.gloss-item dt { font-weight:700; color:var(--text); font-size:.89rem; margin-bottom:3px; }
+.gloss-item dd { color:var(--muted); font-size:.79rem; margin:0; }
+
+/* quiz */
+.quiz-box {
+  background:var(--surface2);
+  border:1px solid var(--accent-border);
+  border-radius:18px; padding:2rem; margin:2rem 0;
+}
+.quiz-box h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem; margin-bottom:1rem;
+  color:var(--accent); letter-spacing:.03em;
+}
+.quiz-q { font-size:.93rem; margin-bottom:1.2rem; color:var(--text); }
+.quiz-options { display:flex; flex-direction:column; gap:8px; }
+.quiz-opt {
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:8px; padding:9px 15px;
+  font-size:.85rem; color:var(--text2);
+  cursor:pointer; transition:background 0.2s, border-color 0.2s;
+}
+.quiz-opt:hover { background:var(--accent-dim); border-color:var(--accent); color:var(--text); }
+.quiz-opt.correct { background:var(--green-pale); border-color:var(--green); color:var(--green); }
+.quiz-opt.wrong { background:rgba(224,53,53,0.1); border-color:var(--accent); color:var(--accent); }
+.quiz-fb { display:none; margin-top:1rem; padding:9px 13px; border-radius:8px; font-size:.82rem; }
+.quiz-fb.show { display:block; }
+.quiz-fb.good { background:var(--green-pale); color:var(--green); border:1px solid rgba(31,191,117,0.3); }
+.quiz-fb.bad { background:rgba(224,53,53,0.1); color:var(--accent); border:1px solid var(--accent-border); }
+
+/* ── SIDEBAR ── */
+.sidebar { position:sticky; top:90px; height:fit-content; }
+.sb-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px; padding:1.4rem;
+  margin-bottom:1.4rem;
+  backdrop-filter:blur(10px);
+  transition:border-color 0.2s;
+}
+.sb-card:hover { border-color:var(--border2); }
+.sb-card h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem; font-weight:600;
+  color:var(--text); margin-bottom:1rem;
+  padding-bottom:.7rem;
+  border-bottom:1px solid var(--border);
+  letter-spacing:.04em;
+}
+.toc-list { list-style:none; }
+.toc-list li { margin-bottom:3px; }
+.toc-list a {
+  text-decoration:none; color:var(--muted);
+  font-size:.79rem; display:flex; align-items:center;
+  gap:8px; padding:5px 7px; border-radius:6px;
+  transition:color 0.2s, background 0.2s;
+  letter-spacing:.03em;
+}
+.toc-list a:hover { color:var(--text); background:var(--accent-dim); }
+.toc-num {
+  width:20px; height:20px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:50%; display:flex; align-items:center;
+  justify-content:center; font-size:.58rem; font-weight:700;
+  color:var(--muted); flex-shrink:0;
+}
+
+/* ── ABOUT ── */
+#about {
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  position:relative; z-index:1;
+}
+.about-inner {
+  max-width:1200px; margin:0 auto;
+  padding:5rem 2rem;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:5rem; align-items:start;
+}
+.about-inner h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.6rem; font-weight:600;
+  color:var(--text); margin-bottom:1rem;
+  letter-spacing:.03em;
+}
+.about-inner p { color:var(--text2); font-size:.93rem; margin-bottom:1rem; line-height:1.8; }
+.about-values { display:flex; flex-direction:column; gap:1rem; margin-top:1.5rem; }
+.val-item { display:flex; gap:12px; align-items:flex-start; }
+.val-icon { font-size:1.2rem; flex-shrink:0; }
+.val-item h4 { font-weight:600; color:var(--text); font-size:.87rem; margin-bottom:2px; }
+.val-item p { color:var(--muted); font-size:.8rem; margin:0; }
+
+/* Team single card */
+.team-single {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px; padding:1.8rem;
+  text-align:center;
+  margin-top:1rem;
+  transition:border-color 0.2s;
+}
+.team-single:hover { border-color:var(--accent-border); }
+.team-av-big {
+  width:70px; height:70px; border-radius:50%;
+  margin:0 auto 12px;
+  background:var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem; font-weight:700; color:#fff;
+}
+.team-single h4 {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600; color:var(--text);
+  font-size:1.05rem; margin-bottom:4px;
+  letter-spacing:.04em;
+}
+.team-single p { color:var(--muted); font-size:.8rem; margin:0; line-height:1.6; }
+
+.stats-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px; padding:2rem; margin-bottom:1.5rem;
+}
+.stats-box h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem; color:var(--text);
+  margin-bottom:1.2rem; letter-spacing:.04em;
+}
+.stats-nums {
+  display:grid; grid-template-columns:1fr 1fr; gap:1rem;
+}
+.stat-cell {
+  text-align:center;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px; padding:1rem;
+}
+.stat-cell .n {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem; font-weight:700;
+  color:var(--accent); display:block;
+}
+.stat-cell .l { font-size:.72rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; }
+
+/* ── CONTACT ── */
+#contact {
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  position:relative; z-index:1;
+}
+.contact-inner {
+  max-width:1200px; margin:0 auto;
+  padding:5rem 2rem;
+  display:grid; grid-template-columns:1fr 1fr; gap:5rem;
+}
+.contact-inner h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.6rem; font-weight:600;
+  color:var(--text); margin-bottom:.75rem;
+  letter-spacing:.03em;
+}
+.contact-inner > div > p { color:var(--muted); font-size:.91rem; margin-bottom:1.5rem; }
+.contact-info { display:flex; flex-direction:column; gap:1.2rem; margin-top:.5rem; }
+.ci { display:flex; align-items:flex-start; gap:14px; }
+.ci-icon {
+  width:42px; height:42px;
+  background:var(--accent-dim);
+  border:1px solid var(--accent-border);
+  border-radius:10px; display:flex;
+  align-items:center; justify-content:center;
+  font-size:1rem; flex-shrink:0;
+}
+.ci h4 { font-weight:600; color:var(--text); font-size:.86rem; margin-bottom:2px; }
+.ci p { color:var(--muted); font-size:.79rem; margin:0; }
+.contact-form {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px; padding:2rem;
+  backdrop-filter:blur(10px);
+}
+.cf-group { margin-bottom:1.2rem; }
+.cf-group label {
+  display:block; font-size:.72rem; font-weight:600;
+  color:var(--muted); margin-bottom:6px;
+  letter-spacing:.12em; text-transform:uppercase;
+}
+.cf-group input,
+.cf-group textarea,
+.cf-group select {
+  width:100%; background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:8px; padding:10px 14px;
+  font-size:.88rem; color:var(--text); outline:none;
+  font-family:'DM Sans',sans-serif;
+  transition:border-color 0.2s;
+}
+.cf-group input::placeholder,
+.cf-group textarea::placeholder { color:var(--muted); }
+.cf-group select option { color:var(--text); background:var(--bg2); }
+.cf-group input:focus,
+.cf-group textarea:focus,
+.cf-group select:focus { border-color:var(--accent); }
+.cf-group textarea { resize:vertical; min-height:110px; }
+.cf-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.cf-btn {
+  width:100%; background:var(--accent);
+  color:#fff; font-weight:600;
+  padding:12px; border:none;
+  border-radius:8px; font-size:.88rem;
+  cursor:pointer; font-family:'DM Sans',sans-serif;
+  letter-spacing:.08em; text-transform:uppercase;
+  transition:opacity 0.2s, transform 0.2s;
+}
+.cf-btn:hover { opacity:.88; transform:translateY(-1px); }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  padding:3rem 2rem;
+  text-align:center;
+  position:relative; z-index:1;
+}
+.f-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem; font-weight:600;
+  color:var(--text); margin-bottom:8px;
+  letter-spacing:.08em;
+}
+.f-logo span { color:var(--accent); }
+footer > p { font-size:.82rem; max-width:480px; margin:0 auto 1.5rem; letter-spacing:.02em; }
+.footer-links { display:flex; justify-content:center; gap:1.5rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+.footer-links a {
+  color:var(--muted); font-size:.72rem;
+  text-decoration:none;
+  letter-spacing:.12em; text-transform:uppercase;
+  transition:color 0.2s;
+}
+.footer-links a:hover { color:var(--accent); }
+.disclaimer {
+  font-size:.68rem; color:var(--muted);
+  max-width:680px; margin:1.5rem auto 0;
+  border-top:1px solid var(--border);
+  padding-top:1.5rem; line-height:1.7;
+  opacity:.7;
+}
+
+/* ── RESPONSIVE ── */
 @media(max-width:960px){
-  .layout,.about-inner,.contact-inner{grid-template-columns:1fr;}
-  .sidebar{position:static;}
-  .two-col,.three-col,.gloss-grid,.team-grid,.cf-row{grid-template-columns:1fr;}
-  nav ul{display:none;}
-  .sec-grid{grid-template-columns:1fr;}
-  .nav-search{max-width:200px;}
+  .layout,.about-inner,.contact-inner { grid-template-columns:1fr; }
+  .sidebar { position:static; }
+  .two-col,.three-col,.gloss-grid,.cf-row { grid-template-columns:1fr; }
+  .sec-grid { grid-template-columns:1fr; }
+  nav ul { display:none; }
+  nav { padding:15px 20px; }
+  .nav-search { max-width:180px; }
+  .hero { padding:140px 1.5rem 60px; }
 }
 </style>
 </head>
 <body>
 
+<div class="glow"></div>
+
 <!-- NAVBAR -->
 <nav id="top">
-  <a href="https://zinvestbm.onrender.com/" class="logo" target="_blank" rel="noopener">Z<span>invest</span></a>
+  <a href="https://zinvestbm.onrender.com/" class="logo" target="_blank" rel="noopener">Zin<span>vest</span></a>
   <ul>
     <li><a href="#top">Home</a></li>
     <li><a href="#topics">Topics</a></li>
     <li><a href="#learn">Learn</a></li>
-    <li><a href="#about">About Us</a></li>
+    <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="#topics" class="nav-cta">Start Learning →</a></li>
+    <li><a href="#topics" style="background:var(--accent);color:#fff;border-radius:6px;padding:6px 14px;font-size:.7rem;letter-spacing:.12em;">Start →</a></li>
   </ul>
   <div class="nav-search">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
     <input type="text" id="nav-q" placeholder="Search topics…" autocomplete="off" oninput="doSearch(this.value,'nav-results')">
     <div id="nav-results"></div>
+  </div>
+  <div class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">
+    <span class="t-icon" id="theme-icon">🌙</span>
+    <span class="t-label" id="theme-label">Dark</span>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">📈 Free Trading Education Hub</div>
-  <h1>Learn to Trade the <em>Smart Way</em> — From Zero</h1>
-  <p>150+ topics. No jargon. No experience needed. Stocks, indices, charts, options, futures, bonds — all explained simply.</p>
+  <div class="hero-badge">📈 Free Trading Education</div>
+  <h1>ZInvest <em>School</em></h1>
+  <p style="font-size:1.05rem;letter-spacing:.03em;">150+ topics. Zero jargon. No experience needed. Stocks, indices, charts, options, futures, bonds — all explained in plain language.</p>
   <div class="hero-btns">
-    <a href="#topics" class="btn-primary">Browse All Topics →</a>
+    <a href="#topics" class="btn-primary">Browse All Topics</a>
     <a href="#learn" class="btn-outline">Start Reading</a>
   </div>
   <div class="hero-stats">
-    <div><span class="stat-num">150+</span><div class="stat-lbl">Topics Covered</div></div>
-    <div><span class="stat-num">12</span><div class="stat-lbl">Major Sections</div></div>
-    <div><span class="stat-num">100%</span><div class="stat-lbl">Free to Read</div></div>
-    <div><span class="stat-num">0</span><div class="stat-lbl">Experience Needed</div></div>
+    <div><span class="stat-num">150+</span><div class="stat-lbl">Topics</div></div>
+    <div><span class="stat-num">12</span><div class="stat-lbl">Sections</div></div>
+    <div><span class="stat-num">100%</span><div class="stat-lbl">Free</div></div>
+    <div><span class="stat-num">0</span><div class="stat-lbl">Experience Required</div></div>
   </div>
 </section>
 
@@ -278,23 +870,23 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
 <section id="topics">
   <div class="section-label">Explore All Topics</div>
   <h2>What Do You Want to Learn?</h2>
-  <p class="sub">Browse 150+ topics across 12 sections. Click any topic to jump straight to the explanation.</p>
+  <p class="sub">Browse 150+ topics across 12 sections. Click any topic to jump directly to the explanation.</p>
 
   <div class="search-hero-wrap">
     <div class="search-hero">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
       <input type="text" id="big-q" placeholder="Search: P/E ratio, candlestick, options, RSI, SIP, bonds…" autocomplete="off" oninput="doSearch(this.value,'big-results')">
     </div>
     <div id="big-results"></div>
   </div>
 
   <div class="filter-tabs" id="filter-tabs">
-    <div class="ftab active" onclick="filterSec('all',this)">All Sections</div>
+    <div class="ftab active" onclick="filterSec('all',this)">All</div>
     <div class="ftab" onclick="filterSec('basics',this)">📘 Basics</div>
     <div class="ftab" onclick="filterSec('indices',this)">📊 Indices</div>
     <div class="ftab" onclick="filterSec('stocks',this)">🏢 Stocks</div>
     <div class="ftab" onclick="filterSec('metrics',this)">🔢 Metrics</div>
-    <div class="ftab" onclick="filterSec('charts',this)">📉 Charts &amp; TA</div>
+    <div class="ftab" onclick="filterSec('charts',this)">📉 Charts</div>
     <div class="ftab" onclick="filterSec('derivatives',this)">⚙️ Derivatives</div>
     <div class="ftab" onclick="filterSec('options',this)">🎯 Options</div>
     <div class="ftab" onclick="filterSec('futures',this)">🔮 Futures</div>
@@ -306,7 +898,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
 
   <div class="sec-grid" id="sec-grid">
 
-    <!-- BASICS -->
     <div class="sec-block" data-sec="basics">
       <div class="sec-header"><span class="sec-icon">📘</span><h3>Market Basics</h3><span class="cnt">14</span></div>
       <div class="topic-list">
@@ -327,7 +918,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- INDICES -->
     <div class="sec-block" data-sec="indices">
       <div class="sec-header"><span class="sec-icon">📊</span><h3>Stock Market Indices</h3><span class="cnt">12</span></div>
       <div class="topic-list">
@@ -346,7 +936,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- STOCKS -->
     <div class="sec-block" data-sec="stocks">
       <div class="sec-header"><span class="sec-icon">🏢</span><h3>Stocks &amp; Fundamental Analysis</h3><span class="cnt">14</span></div>
       <div class="topic-list">
@@ -367,7 +956,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- METRICS -->
     <div class="sec-block" data-sec="metrics">
       <div class="sec-header"><span class="sec-icon">🔢</span><h3>Key Stock Metrics</h3><span class="cnt">16</span></div>
       <div class="topic-list">
@@ -390,7 +978,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- CHARTS -->
     <div class="sec-block" data-sec="charts">
       <div class="sec-header"><span class="sec-icon">📉</span><h3>Charts &amp; Technical Analysis</h3><span class="cnt">18</span></div>
       <div class="topic-list">
@@ -415,7 +1002,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- DERIVATIVES -->
     <div class="sec-block" data-sec="derivatives">
       <div class="sec-header"><span class="sec-icon">⚙️</span><h3>Derivatives</h3><span class="cnt">10</span></div>
       <div class="topic-list">
@@ -432,7 +1018,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- OPTIONS -->
     <div class="sec-block" data-sec="options">
       <div class="sec-header"><span class="sec-icon">🎯</span><h3>Options Trading</h3><span class="cnt">16</span></div>
       <div class="topic-list">
@@ -455,7 +1040,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- FUTURES -->
     <div class="sec-block" data-sec="futures">
       <div class="sec-header"><span class="sec-icon">🔮</span><h3>Futures Trading</h3><span class="cnt">10</span></div>
       <div class="topic-list">
@@ -472,7 +1056,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- BONDS -->
     <div class="sec-block" data-sec="bonds">
       <div class="sec-header"><span class="sec-icon">📜</span><h3>Bonds &amp; Debentures</h3><span class="cnt">14</span></div>
       <div class="topic-list">
@@ -493,7 +1076,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- MF & ETF -->
     <div class="sec-block" data-sec="mf">
       <div class="sec-header"><span class="sec-icon">🧺</span><h3>Mutual Funds &amp; ETFs</h3><span class="cnt">12</span></div>
       <div class="topic-list">
@@ -512,7 +1094,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- RISK -->
     <div class="sec-block" data-sec="risk">
       <div class="sec-header"><span class="sec-icon">🛡️</span><h3>Risk Management</h3><span class="cnt">10</span></div>
       <div class="topic-list">
@@ -529,7 +1110,6 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
       </div>
     </div>
 
-    <!-- STRATEGY -->
     <div class="sec-block" data-sec="strategy">
       <div class="sec-header"><span class="sec-icon">♟️</span><h3>Trading Strategies</h3><span class="cnt">12</span></div>
       <div class="topic-list">
@@ -556,381 +1136,308 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
   <div class="layout">
     <main>
 
-      <!-- SECTION 1: BASICS -->
       <div id="ch-basics" class="chapter">
         <div class="chapter-num">📘 Section 1 — Market Basics</div>
         <h2>Understanding the Stock Market</h2>
-        <p class="intro-text">Every big wealth story starts with one simple idea — buying a tiny piece of a company and watching it grow.</p>
-        <p>The stock market is a place where people buy and sell small ownership pieces of companies called <strong>shares</strong>. When you own a share of Reliance, you own a tiny fraction of that business. If Reliance earns more money, your share becomes more valuable. If it earns less, your share loses value.</p>
-        <div class="def-box"><div class="def-label">📖 Key Concept</div><p><strong>NSE</strong> (National Stock Exchange) and <strong>BSE</strong> (Bombay Stock Exchange) are India's two main stock exchanges. NSE uses <strong>NIFTY</strong> and BSE uses <strong>SENSEX</strong> as their main benchmark indices to represent the overall market direction.</p></div>
+        <p class="intro-text">Every great investing journey starts with one simple idea — buying a piece of a business and sharing in its growth.</p>
+        <p>The stock market is a place where people buy and sell small ownership pieces of companies called <strong>shares</strong>. When you own a share of Reliance, you literally own a tiny fraction of that business. If Reliance earns more money, your share becomes more valuable.</p>
+        <div class="def-box"><div class="def-label">📖 Key Concept</div><p><strong>NSE</strong> (National Stock Exchange) and <strong>BSE</strong> (Bombay Stock Exchange) are India's two main stock exchanges. NSE tracks the <strong>NIFTY 50</strong> index; BSE tracks the <strong>SENSEX</strong>. Both open at 9:15 AM and close at 3:30 PM on weekdays.</p></div>
         <h3>Why Companies Sell Shares</h3>
-        <p>When a company wants money to grow — build new factories, hire people, enter new markets — it can sell pieces of ownership to thousands of investors through an <strong>IPO (Initial Public Offering)</strong>. Investors get the chance to profit from the company's growth; the company gets the capital it needs.</p>
+        <p>When a company wants to grow — build factories, hire people, expand to new cities — it needs capital. One powerful way is to sell tiny ownership pieces to thousands of people through an <strong>IPO (Initial Public Offering)</strong>. Investors get a chance to profit from growth; the company gets the funds to make it happen.</p>
         <div class="three-col">
           <div class="factor-card"><div class="fi">🏢</div><h4>Large Cap</h4><p>Top 100 companies by market value. Stable and lower risk. Examples: TCS, HDFC Bank, Reliance.</p></div>
-          <div class="factor-card"><div class="fi">🏗️</div><h4>Mid Cap</h4><p>Companies ranked 101–250. Moderate growth potential. A balance of risk and reward.</p></div>
-          <div class="factor-card"><div class="fi">🏠</div><h4>Small Cap</h4><p>Companies ranked 251 and below. High growth potential but much higher risk and volatility.</p></div>
+          <div class="factor-card"><div class="fi">🏗️</div><h4>Mid Cap</h4><p>Rank 101–250. Moderate growth potential. Balance of risk and reward.</p></div>
+          <div class="factor-card"><div class="fi">🏠</div><h4>Small Cap</h4><p>Rank 251+. High growth potential but much more volatile. High risk, high reward.</p></div>
         </div>
-        <h3>Types of Orders You Will Use</h3>
+        <h3>Types of Orders</h3>
         <table class="data-table">
           <thead><tr><th>Order Type</th><th>What It Does</th><th>Best For</th><th>Risk</th></tr></thead>
           <tbody>
-            <tr><td><strong>Market Order</strong></td><td>Buy/sell immediately at current market price</td><td>When speed matters more than price</td><td><span class="badge badge-a">Medium</span></td></tr>
-            <tr><td><strong>Limit Order</strong></td><td>Buy/sell only when price reaches your chosen level</td><td>Patient buyers wanting a specific price</td><td><span class="badge badge-g">Lower</span></td></tr>
-            <tr><td><strong>Stop-Loss Order</strong></td><td>Automatically sell if price falls to a set level</td><td>Protecting yourself from big losses</td><td><span class="badge badge-g">Protective</span></td></tr>
-            <tr><td><strong>GTT Order</strong></td><td>Good Till Triggered — stays active until your price is hit</td><td>Long-term entry/exit planning</td><td><span class="badge badge-b">Flexible</span></td></tr>
+            <tr><td><strong>Market Order</strong></td><td>Buy/sell at current market price immediately</td><td>When speed matters</td><td><span class="badge badge-a">Medium</span></td></tr>
+            <tr><td><strong>Limit Order</strong></td><td>Buy/sell only at your chosen price level</td><td>Patient buyers</td><td><span class="badge badge-g">Lower</span></td></tr>
+            <tr><td><strong>Stop-Loss</strong></td><td>Auto-sell if price falls to a set level</td><td>Capital protection</td><td><span class="badge badge-g">Protective</span></td></tr>
+            <tr><td><strong>GTT Order</strong></td><td>Stays active until your target price is hit</td><td>Long-term planning</td><td><span class="badge badge-b">Flexible</span></td></tr>
           </tbody>
         </table>
-        <div class="tip-box"><span class="tip-icon">💡</span><div><strong>Bull vs Bear — Know the Market Mood</strong><p>A <strong>Bull Market</strong> 🐂 is when prices are rising — the economy is doing well and people are optimistic. A <strong>Bear Market</strong> 🐻 is when prices fall 20%+ from recent peaks — fear dominates and people are selling. Knowing which market you're in changes your entire strategy.</p></div></div>
+        <div class="tip-box"><span class="tip-icon">💡</span><div><strong>Bull vs Bear — Know the Mood</strong><p>A <strong>Bull Market</strong> 🐂 is when prices rise steadily — optimism is high, economy growing. A <strong>Bear Market</strong> 🐻 is when prices fall 20%+ from peaks — fear dominates. Knowing which market you're in shapes every strategy decision you make.</p></div></div>
       </div>
 
-      <!-- SECTION 2: INDICES -->
       <div id="ch-indices" class="chapter">
         <div class="chapter-num">📊 Section 2 — Stock Market Indices</div>
         <h2>What Are Stock Market Indices?</h2>
-        <p class="intro-text">An index is like a report card for the stock market — one number that tells you how the overall market is performing today.</p>
-        <p>Instead of tracking thousands of stocks one by one, an index picks a group of important stocks and combines their values into a single number. When NIFTY 50 goes from 22,000 to 22,200, it means India's top 50 companies became roughly 0.9% more valuable as a group.</p>
-        <div class="def-box"><div class="def-label">📖 How Index Values Are Calculated</div><p>India uses the <strong>Free Float Market Cap</strong> method. Each company's weight in the index depends on the value of its shares that are freely available for trading (not held by promoters). Bigger companies influence the index more.</p></div>
+        <p class="intro-text">An index is like a market report card — one number that instantly tells you how the overall market performed today.</p>
+        <p>Instead of tracking thousands of stocks one by one, an index picks a group of important stocks and combines their values into a single number. When NIFTY 50 moves from 22,000 to 22,200, India's top 50 companies collectively became about 0.9% more valuable.</p>
+        <div class="def-box"><div class="def-label">📖 Free Float Market Cap Method</div><p>India uses the <strong>Free Float Market Cap</strong> method to calculate indices. Each company's influence is based on its freely tradable shares (excluding promoter-held shares). Bigger, more liquid companies have more weight and greater influence on index movements.</p></div>
         <div class="two-col">
-          <div class="factor-card"><div class="fi">📊</div><h4>NIFTY 50</h4><p>Tracks the top 50 companies on NSE. The most widely used benchmark for Indian mutual funds and ETFs.</p></div>
-          <div class="factor-card"><div class="fi">📈</div><h4>SENSEX</h4><p>Tracks the top 30 companies on BSE. India's oldest index, started in 1979. Often moves in sync with NIFTY.</p></div>
-          <div class="factor-card"><div class="fi">🏦</div><h4>NIFTY Bank</h4><p>Tracks India's top 12 banking stocks. Extremely popular for intraday and options trading due to high volatility.</p></div>
-          <div class="factor-card"><div class="fi">😰</div><h4>India VIX</h4><p>The "fear index" — measures how much volatility traders expect. VIX above 20 = high uncertainty in markets.</p></div>
+          <div class="factor-card"><div class="fi">📊</div><h4>NIFTY 50</h4><p>Top 50 NSE companies. The primary benchmark for Indian mutual funds and index ETFs.</p></div>
+          <div class="factor-card"><div class="fi">📈</div><h4>SENSEX</h4><p>Top 30 BSE companies. India's oldest index since 1979 — historic and widely reported.</p></div>
+          <div class="factor-card"><div class="fi">🏦</div><h4>NIFTY Bank</h4><p>India's top 12 banking stocks. Most liquid F&O segment, very popular for traders.</p></div>
+          <div class="factor-card"><div class="fi">😰</div><h4>India VIX</h4><p>The "fear gauge" — above 20 means high uncertainty. Falls when market is calm and confident.</p></div>
         </div>
-        <h3>Key Global Indices</h3>
+        <h3>Global Indices You Should Track</h3>
         <table class="data-table">
           <thead><tr><th>Index</th><th>Country</th><th>What It Tracks</th><th>Why It Matters for India</th></tr></thead>
           <tbody>
-            <tr><td><strong>S&amp;P 500</strong></td><td>USA 🇺🇸</td><td>Top 500 US companies</td><td>Global risk-on/risk-off signal</td></tr>
-            <tr><td><strong>DOW Jones</strong></td><td>USA 🇺🇸</td><td>Top 30 US industrial companies</td><td>Sentiment indicator</td></tr>
-            <tr><td><strong>NASDAQ 100</strong></td><td>USA 🇺🇸</td><td>Top 100 tech companies</td><td>Affects Indian IT sector directly</td></tr>
-            <tr><td><strong>FTSE 100</strong></td><td>UK 🇬🇧</td><td>London top 100 companies</td><td>European market direction</td></tr>
-            <tr><td><strong>Nikkei 225</strong></td><td>Japan 🇯🇵</td><td>Tokyo top 225 companies</td><td>Asian market mood</td></tr>
+            <tr><td><strong>S&amp;P 500</strong></td><td>USA 🇺🇸</td><td>Top 500 US companies</td><td>Global risk signal — India follows when US crashes</td></tr>
+            <tr><td><strong>NASDAQ 100</strong></td><td>USA 🇺🇸</td><td>Top 100 tech companies</td><td>Directly affects Indian IT sector stocks</td></tr>
+            <tr><td><strong>DOW Jones</strong></td><td>USA 🇺🇸</td><td>Top 30 US industrials</td><td>Key sentiment indicator for global markets</td></tr>
+            <tr><td><strong>Nikkei 225</strong></td><td>Japan 🇯🇵</td><td>Tokyo top 225</td><td>Asian market mood indicator</td></tr>
           </tbody>
         </table>
-        <div class="tip-box"><span class="tip-icon">💡</span><div><strong>Why Watch Global Markets?</strong><p>When the US markets crash, Indian markets often fall the next morning. US Federal Reserve interest rate decisions, global oil prices, and geopolitical events all directly impact the NIFTY and SENSEX within hours.</p></div></div>
       </div>
 
-      <!-- SECTION 3: STOCKS -->
       <div id="ch-stocks" class="chapter">
         <div class="chapter-num">🏢 Section 3 — Stocks &amp; Fundamental Analysis</div>
-        <h2>How to Research a Stock Before Buying</h2>
-        <p class="intro-text">Fundamental analysis means looking inside a company — its profits, debts, growth, and management — to decide if its stock is worth buying.</p>
-        <p>While charts tell you the <em>when</em>, fundamentals tell you the <em>what</em>. A fundamentally strong company may survive short-term crashes and keep growing. A weak one may recover temporarily but eventually decline.</p>
-        <h3>The Key Financial Statements</h3>
+        <h2>How to Research a Stock</h2>
+        <p class="intro-text">Fundamental analysis looks inside the company — its profits, debts, growth, and management — to judge if it's truly worth buying.</p>
+        <p>While charts tell you <em>when</em>, fundamentals tell you <em>what</em>. A fundamentally strong company can survive crashes and keep compounding wealth. A weak one may show short recoveries but eventually decline.</p>
         <div class="three-col">
-          <div class="factor-card"><div class="fi">📊</div><h4>Balance Sheet</h4><p>A snapshot of what the company owns (assets), what it owes (liabilities), and what belongs to shareholders (equity). Check for growing assets and manageable debt.</p></div>
-          <div class="factor-card"><div class="fi">📉</div><h4>P&amp;L Statement</h4><p>Shows revenue, expenses, and profit over a period. Revenue growing + margins expanding = healthy business.</p></div>
-          <div class="factor-card"><div class="fi">💧</div><h4>Cash Flow Statement</h4><p>Shows actual cash coming in and going out. Profitable on paper but negative cash flow? That's a warning sign.</p></div>
+          <div class="factor-card"><div class="fi">📊</div><h4>Balance Sheet</h4><p>Shows what the company owns (assets), owes (liabilities), and the equity left for shareholders. Growing assets + manageable debt = healthy sign.</p></div>
+          <div class="factor-card"><div class="fi">📉</div><h4>P&amp;L Statement</h4><p>Revenue, expenses, and profit over a period. Revenue growing with expanding margins = excellent business trajectory.</p></div>
+          <div class="factor-card"><div class="fi">💧</div><h4>Cash Flow Statement</h4><p>Actual cash in vs cash out. Profitable on paper but negative operating cash flow is a serious red flag.</p></div>
         </div>
-        <h3>What to Look for in a Good Stock</h3>
+        <h3>Signs of a Quality Stock</h3>
         <ul>
-          <li><strong>Consistent revenue and profit growth</strong> over 3–5 years</li>
-          <li><strong>High promoter holding</strong> (60%+ shows confidence in their own business)</li>
-          <li><strong>Low debt</strong> — D/E ratio below 1 is generally comfortable</li>
-          <li><strong>Strong return ratios</strong> — ROE above 15% consistently</li>
-          <li><strong>Competitive advantage</strong> — a product or service others can't easily copy</li>
-          <li><strong>Positive free cash flow</strong> — the business generates real money</li>
+          <li>Consistent revenue and profit growth over 3–5 years</li>
+          <li>High promoter holding (60%+) — shows management confidence</li>
+          <li>Debt-to-Equity below 1 — company finances growth without over-borrowing</li>
+          <li>ROE consistently above 15% — management efficiently uses shareholder funds</li>
+          <li>Positive free cash flow — the business genuinely generates real money</li>
+          <li>Strong competitive moat — a product or service hard for rivals to copy</li>
         </ul>
-        <div class="warn-box"><span class="tip-icon">⚠️</span><div><strong>Avoid These Red Flags</strong><p>Falling promoter holding, rising debt without revenue growth, frequent related-party transactions, auditor resignations, or pledging of promoter shares are serious warning signs that deserve careful investigation before investing.</p></div></div>
+        <div class="warn-box"><span class="tip-icon">⚠️</span><div><strong>Red Flags to Avoid</strong><p>Falling promoter holding, rising debt without revenue growth, frequent related-party transactions, pledged promoter shares, or auditor resignations — any of these warrant very careful investigation before investing a single rupee.</p></div></div>
       </div>
 
-      <!-- SECTION 4: METRICS -->
       <div id="ch-metrics" class="chapter">
         <div class="chapter-num">🔢 Section 4 — Key Stock Metrics</div>
-        <h2>The Numbers That Tell You If a Stock Is Worth Buying</h2>
-        <p class="intro-text">These metrics help you compare companies fairly and decide if a stock is cheap, fairly priced, or overpriced right now.</p>
+        <h2>The Numbers That Reveal a Stock's True Value</h2>
+        <p class="intro-text">These metrics let you compare companies on a level playing field and decide if a stock is cheap, fair, or overpriced.</p>
         <table class="metrics-table">
-          <thead><tr><th>Metric</th><th>Formula</th><th>What It Means Simply</th><th>Good Range</th></tr></thead>
+          <thead><tr><th>Metric</th><th>Formula</th><th>Simple Meaning</th><th>Good Range</th></tr></thead>
           <tbody>
-            <tr><td><strong>P/E Ratio</strong></td><td>Price ÷ EPS</td><td>How many years of current profit to recover your cost</td><td>10–25 (sector dependent)</td></tr>
-            <tr><td><strong>EPS</strong></td><td>Net Profit ÷ Total Shares</td><td>Profit earned per share you hold</td><td>Growing year-on-year</td></tr>
-            <tr><td><strong>P/B Ratio</strong></td><td>Price ÷ Book Value per Share</td><td>How much over net assets you're paying</td><td>Less than 3 for most sectors</td></tr>
-            <tr><td><strong>ROE</strong></td><td>Net Profit ÷ Shareholders' Equity × 100</td><td>How well the company uses investor money to earn profit</td><td>Above 15% is strong</td></tr>
-            <tr><td><strong>ROCE</strong></td><td>EBIT ÷ Capital Employed × 100</td><td>How efficiently ALL capital (debt + equity) earns profit</td><td>Above 15% is good</td></tr>
-            <tr><td><strong>D/E Ratio</strong></td><td>Total Debt ÷ Total Equity</td><td>How much borrowed money vs own money company uses</td><td>Below 1 is comfortable</td></tr>
-            <tr><td><strong>Dividend Yield</strong></td><td>Annual Dividend ÷ Share Price × 100</td><td>Annual cash income as % of your investment</td><td>2–5% is typical</td></tr>
-            <tr><td><strong>PEG Ratio</strong></td><td>P/E ÷ Earnings Growth Rate</td><td>P/E with growth context — below 1 may be undervalued</td><td>Below 1 = potentially good</td></tr>
-            <tr><td><strong>Free Cash Flow</strong></td><td>Operating Cash – Capital Expenses</td><td>Real cash left after running and maintaining the business</td><td>Positive and growing</td></tr>
-            <tr><td><strong>Operating Margin</strong></td><td>Operating Profit ÷ Revenue × 100</td><td>How much profit from each rupee of sales after costs</td><td>Higher and stable = better</td></tr>
+            <tr><td><strong>P/E Ratio</strong></td><td>Price ÷ EPS</td><td>Years of current profit needed to recover your cost</td><td>10–25 (sector dependent)</td></tr>
+            <tr><td><strong>EPS</strong></td><td>Net Profit ÷ Total Shares</td><td>Profit earned per share you own</td><td>Growing year-on-year</td></tr>
+            <tr><td><strong>P/B Ratio</strong></td><td>Price ÷ Book Value/Share</td><td>How much over net assets are you paying</td><td>Below 3 for most sectors</td></tr>
+            <tr><td><strong>ROE</strong></td><td>Net Profit ÷ Equity × 100</td><td>How well the company uses investor money</td><td>Above 15% is strong</td></tr>
+            <tr><td><strong>ROCE</strong></td><td>EBIT ÷ Capital Employed × 100</td><td>How efficiently all capital earns profit</td><td>Above 15% is good</td></tr>
+            <tr><td><strong>D/E Ratio</strong></td><td>Total Debt ÷ Total Equity</td><td>Borrowed money vs own money</td><td>Below 1 comfortable</td></tr>
+            <tr><td><strong>Dividend Yield</strong></td><td>Annual Div ÷ Price × 100</td><td>Cash income as % of investment</td><td>2–5% typical</td></tr>
+            <tr><td><strong>Free Cash Flow</strong></td><td>Operating Cash – CapEx</td><td>Real cash left after running the business</td><td>Positive and growing</td></tr>
           </tbody>
         </table>
-        <div class="def-box"><div class="def-label">📖 The Quick Quality Screen</div><p>A simple quality screen: <strong>ROE &gt; 15%</strong> for 3+ years + <strong>D/E &lt; 1</strong> + <strong>Positive FCF</strong> + <strong>Promoter holding &gt; 50%</strong> + <strong>P/E reasonable</strong> for the sector. Companies passing all 5 filters are worth deeper research.</p></div>
+        <div class="def-box"><div class="def-label">📖 Quick Quality Screen</div><p><strong>ROE &gt; 15%</strong> for 3+ years + <strong>D/E &lt; 1</strong> + <strong>Positive FCF</strong> + <strong>Promoter holding &gt; 50%</strong> + <strong>P/E reasonable for sector</strong> = a company worth deeper research.</p></div>
         <div class="quiz-box">
-          <h3>🎓 Quick Knowledge Check</h3>
-          <p class="quiz-q">Company A: P/E = 15, ROE = 22%, D/E = 0.3. Company B: P/E = 45, ROE = 7%, D/E = 2.5. Which looks fundamentally stronger for long-term investing?</p>
+          <h3>Quick Knowledge Check</h3>
+          <p class="quiz-q">Company A: P/E = 15, ROE = 22%, D/E = 0.3 — Company B: P/E = 45, ROE = 7%, D/E = 2.5. Which looks fundamentally stronger for long-term investing?</p>
           <div class="quiz-options" id="q1">
-            <div class="quiz-opt" onclick="qa(this,true,'q1')">A) Company A — lower valuation, higher returns, much less debt</div>
-            <div class="quiz-opt" onclick="qa(this,false,'q1')">B) Company B — higher P/E means the market loves it more</div>
-            <div class="quiz-opt" onclick="qa(this,false,'q1')">C) Can't tell without knowing the revenue growth rate</div>
+            <div class="quiz-opt" onclick="qa(this,true,'q1')">A) Company A — lower P/E, higher ROE, much less debt</div>
+            <div class="quiz-opt" onclick="qa(this,false,'q1')">B) Company B — higher P/E means the market loves it</div>
+            <div class="quiz-opt" onclick="qa(this,false,'q1')">C) Can't tell without revenue growth numbers</div>
           </div>
           <div class="quiz-fb" id="q1-fb"></div>
         </div>
       </div>
 
-      <!-- SECTION 5: CHARTS -->
       <div id="ch-charts" class="chapter">
         <div class="chapter-num">📉 Section 5 — Charts &amp; Technical Analysis</div>
         <h2>Reading Price Charts Like a Trader</h2>
-        <p class="intro-text">Technical analysis is the art of reading price charts to understand market trends and predict likely future moves — using patterns and mathematical indicators.</p>
-        <p>While fundamental analysis answers <em>which</em> stock to buy, technical analysis answers <em>when</em> to buy and when to sell. Charts record every buy and sell decision ever made for a stock — and human behavior tends to repeat itself.</p>
-        <h3>The Candlestick Chart — Most Popular Chart Type</h3>
-        <p>Each "candle" represents one time period (1 minute, 1 day, 1 week etc.). A <strong>green candle</strong> means price closed higher than it opened (buyers won). A <strong>red candle</strong> means price closed lower (sellers won). The thin lines above and below (wicks) show the highest and lowest prices reached.</p>
-        <h3>Support &amp; Resistance — The Most Important Concept in TA</h3>
-        <p><strong>Support</strong> is a price level where the stock consistently bounces back up — like a floor. Buyers come in strongly at this level. <strong>Resistance</strong> is a level where the stock repeatedly fails to go higher — like a ceiling. When price breaks above resistance with strong volume, it's a <strong>breakout</strong> — often a buy signal.</p>
+        <p class="intro-text">Technical analysis is the art of reading price charts to understand trends and time your entries and exits more precisely.</p>
+        <p>Fundamentals tell you <em>what</em> to buy; charts tell you <em>when</em>. Every price chart is a history of all buyer and seller decisions ever made — and human behaviour in markets tends to repeat in recognisable patterns.</p>
+        <h3>Candlestick Charts — Most Popular Format</h3>
+        <p>Each candle covers one time period (1 minute, 1 day, 1 week). A <strong style="color:var(--green)">green candle</strong> means the price closed higher than it opened — buyers won. A <strong style="color:var(--accent)">red candle</strong> means sellers won. The thin lines (wicks) show the highest and lowest prices touched during that period.</p>
         <h3>Key Indicators Explained Simply</h3>
         <div class="two-col">
-          <div class="factor-card"><div class="fi">📈</div><h4>RSI (0–100)</h4><p>Above 70 = overbought (may fall soon). Below 30 = oversold (may rise soon). A "fever thermometer" for stock momentum.</p></div>
-          <div class="factor-card"><div class="fi">🔄</div><h4>MACD</h4><p>Two moving averages crossing each other. When the MACD line crosses above signal line = buy signal. Below = sell signal.</p></div>
-          <div class="factor-card"><div class="fi">〰️</div><h4>Bollinger Bands</h4><p>Three lines around price. When price touches the lower band = potentially oversold. Upper band = potentially overbought.</p></div>
-          <div class="factor-card"><div class="fi">📊</div><h4>Moving Averages</h4><p>50-day and 200-day MA are the most watched. Price above both = uptrend. Golden Cross (50 MA crosses above 200 MA) = strong bullish signal.</p></div>
+          <div class="factor-card"><div class="fi">📈</div><h4>RSI (0–100)</h4><p>Above 70 = overbought — price may pull back. Below 30 = oversold — potential buying opportunity. A momentum thermometer.</p></div>
+          <div class="factor-card"><div class="fi">🔄</div><h4>MACD</h4><p>Two moving averages interacting. MACD line above signal line = buy signal. Below = sell signal. Popular for trend confirmation.</p></div>
+          <div class="factor-card"><div class="fi">〰️</div><h4>Bollinger Bands</h4><p>Price at lower band = potentially oversold. Upper band = potentially overbought. Squeeze = big move incoming.</p></div>
+          <div class="factor-card"><div class="fi">📊</div><h4>Moving Averages</h4><p>50-day and 200-day MA are the most watched. Golden Cross (50 MA crosses above 200 MA) = strong bullish signal.</p></div>
         </div>
-        <h3>Common Candlestick Patterns</h3>
+        <h3>Essential Candlestick Patterns</h3>
         <table class="data-table">
-          <thead><tr><th>Pattern</th><th>Signal</th><th>What It Means</th></tr></thead>
+          <thead><tr><th>Pattern</th><th>Signal</th><th>What It Tells You</th></tr></thead>
           <tbody>
-            <tr><td><strong>Hammer 🔨</strong></td><td><span class="badge badge-g">Bullish</span></td><td>Long lower wick shows sellers tried to push down but buyers fought back strongly</td></tr>
-            <tr><td><strong>Shooting Star ⭐</strong></td><td><span class="badge badge-r">Bearish</span></td><td>Long upper wick shows buyers tried to push up but sellers rejected the rally</td></tr>
-            <tr><td><strong>Bullish Engulfing</strong></td><td><span class="badge badge-g">Bullish</span></td><td>Big green candle completely covers the previous red candle — buyers took over</td></tr>
-            <tr><td><strong>Bearish Engulfing</strong></td><td><span class="badge badge-r">Bearish</span></td><td>Big red candle covers previous green candle — sellers took over</td></tr>
-            <tr><td><strong>Doji ➕</strong></td><td><span class="badge badge-a">Neutral</span></td><td>Open equals close — market is completely undecided, could go either way</td></tr>
-            <tr><td><strong>Head &amp; Shoulders</strong></td><td><span class="badge badge-r">Bearish</span></td><td>Three peaks (left shoulder, head, right shoulder) — classic trend reversal pattern</td></tr>
+            <tr><td><strong>Hammer 🔨</strong></td><td><span class="badge badge-g">Bullish</span></td><td>Long lower wick — sellers pushed price down but buyers fought back strongly</td></tr>
+            <tr><td><strong>Shooting Star ⭐</strong></td><td><span class="badge badge-r">Bearish</span></td><td>Long upper wick — buyers pushed price up but sellers rejected the rally</td></tr>
+            <tr><td><strong>Bullish Engulfing</strong></td><td><span class="badge badge-g">Bullish</span></td><td>Large green candle fully covers previous red — buyers decisively took control</td></tr>
+            <tr><td><strong>Bearish Engulfing</strong></td><td><span class="badge badge-r">Bearish</span></td><td>Large red candle covers previous green — sellers took full control</td></tr>
+            <tr><td><strong>Doji ➕</strong></td><td><span class="badge badge-a">Neutral</span></td><td>Open equals close — the market is completely undecided</td></tr>
           </tbody>
         </table>
-        <div class="warn-box"><span class="tip-icon">⚠️</span><div><strong>No Indicator is 100% Accurate</strong><p>Technical analysis gives you probabilities, not certainties. Always confirm signals with multiple indicators. High volume on a breakout makes it more reliable. Never trade based on one pattern alone — combine with overall trend and news context.</p></div></div>
+        <div class="warn-box"><span class="tip-icon">⚠️</span><div><strong>No Indicator is 100% Accurate</strong><p>Technical analysis gives probabilities, not certainties. Always confirm signals with multiple indicators and never trade based on a single pattern. Volume confirmation makes any signal significantly more reliable.</p></div></div>
       </div>
 
-      <!-- SECTION 6: DERIVATIVES -->
       <div id="ch-derivatives" class="chapter">
         <div class="chapter-num">⚙️ Section 6 — Derivatives</div>
         <h2>What Are Derivatives?</h2>
-        <p class="intro-text">A derivative is a financial contract whose value comes from something else — a stock, index, commodity, or currency. You don't own the asset; you hold a contract about it.</p>
-        <p>Derivatives were originally created for <strong>hedging</strong> — protecting existing investments from price swings. Today they are also used for <strong>speculation</strong> — betting on price direction with leverage. The Indian F&O (Futures &amp; Options) market is one of the largest in the world by volume.</p>
-        <div class="def-box"><div class="def-label">📖 The 4 Main Types</div><p><strong>Futures</strong> — obligation to buy/sell at a set price on a future date. <strong>Options</strong> — right (not obligation) to buy/sell. <strong>Forwards</strong> — private, customised futures contracts. <strong>Swaps</strong> — exchange of cash flows, mostly between institutions.</p></div>
-        <h3>Key Derivative Terms You Must Know</h3>
+        <p class="intro-text">A derivative is a financial contract whose value is derived from an underlying asset — a stock, index, commodity, or currency. You don't own the asset; you hold a contract about it.</p>
+        <p>Derivatives were originally created for <strong>hedging</strong> — protecting existing investments from adverse price movements. Today they are also widely used for <strong>speculation</strong> — betting on price direction with leverage. The Indian F&O market is among the largest globally by daily volume.</p>
+        <div class="def-box"><div class="def-label">📖 The 4 Main Types</div><p><strong>Futures</strong> — obligation to buy/sell at a set price on a future date. <strong>Options</strong> — right (not obligation) to buy/sell. <strong>Forwards</strong> — private customised futures. <strong>Swaps</strong> — exchange of cash flows, mostly institutional.</p></div>
         <table class="data-table">
-          <thead><tr><th>Term</th><th>What It Means Simply</th></tr></thead>
+          <thead><tr><th>Term</th><th>Plain English Meaning</th></tr></thead>
           <tbody>
-            <tr><td><strong>Lot Size</strong></td><td>Minimum quantity in a contract. NIFTY lot = 50 units. You can't buy less than one lot.</td></tr>
-            <tr><td><strong>Expiry</strong></td><td>The date the contract ends. Most Indian contracts expire on the last Thursday of the month. Weekly options expire every Thursday.</td></tr>
-            <tr><td><strong>Margin</strong></td><td>Deposit you pay to hold the contract. You control a large position with a small amount — this is leverage.</td></tr>
-            <tr><td><strong>MTM (Mark to Market)</strong></td><td>Daily settlement of profit/loss in futures. If you lose ₹5000 today, that amount is deducted from your account overnight.</td></tr>
-            <tr><td><strong>Open Interest</strong></td><td>Total active contracts in the market. Rising OI + rising price = strong bullish momentum.</td></tr>
+            <tr><td><strong>Lot Size</strong></td><td>Minimum contract quantity. NIFTY lot = 50 units. You can't buy a fraction of a lot.</td></tr>
+            <tr><td><strong>Expiry</strong></td><td>The date a contract ends. Most Indian contracts expire the last Thursday of each month.</td></tr>
+            <tr><td><strong>Margin</strong></td><td>Deposit to hold the position. Controls a large contract with a small amount — this is leverage.</td></tr>
+            <tr><td><strong>MTM</strong></td><td>Mark to Market — daily profit/loss settlement. Losses are deducted from your account overnight.</td></tr>
+            <tr><td><strong>Open Interest</strong></td><td>Total unsettled contracts. Rising OI + rising price = strong conviction behind the move.</td></tr>
           </tbody>
         </table>
-        <div class="warn-box"><span class="tip-icon">🚨</span><div><strong>SEBI Data — Read Before Entering F&O</strong><p>A SEBI study found that over <strong>89% of individual F&O traders lose money</strong>. The average loss per trader is ₹50,000+ per year. Derivatives are complex, leveraged instruments. Only approach them after mastering basic investing and spending months studying options/futures theory with paper trading.</p></div></div>
+        <div class="warn-box"><span class="tip-icon">🚨</span><div><strong>SEBI Study Warning</strong><p>Over <strong>89% of individual F&O traders lose money</strong>. The average annual loss exceeds ₹50,000. Derivatives amplify both gains and losses via leverage. Only approach after thoroughly mastering the basics and months of paper trading practice.</p></div></div>
       </div>
 
-      <!-- SECTION 7: OPTIONS -->
       <div id="ch-options" class="chapter">
         <div class="chapter-num">🎯 Section 7 — Options Trading</div>
-        <h2>Options — The Right to Buy or Sell, Without Obligation</h2>
-        <p class="intro-text">An option gives you the right to buy or sell a stock at a fixed price before a set date. But if the market moves against you, you can simply let it expire — your maximum loss is only the premium paid.</p>
+        <h2>Options — Your Right, Not Your Obligation</h2>
+        <p class="intro-text">An option gives you the right to buy or sell a stock at a fixed price before a set date — but if the market moves against you, you can simply walk away. Your maximum loss is only the premium paid.</p>
         <div class="two-col">
-          <div style="background:#E8FBF5;border:1px solid #68D391;border-radius:12px;padding:1.2rem;">
-            <h3 style="color:#276749;font-size:0.97rem;margin-bottom:8px;">📞 Call Option</h3>
-            <p style="color:#276749;font-size:0.87rem;margin:0;">Right to <strong>BUY</strong> at the strike price. You buy a call when you expect the stock to go UP. If it does, you profit. If it falls, you only lose the premium you paid.</p>
+          <div style="background:rgba(31,191,117,0.07);border:1px solid rgba(31,191,117,0.25);border-radius:12px;padding:1.2rem;">
+            <h3 style="color:var(--green);font-size:.97rem;margin-bottom:8px;font-family:'Cormorant Garamond',serif;">📞 Call Option</h3>
+            <p style="color:var(--text2);font-size:.86rem;margin:0;">Right to <strong style="color:var(--green)">BUY</strong> at the strike price. Buy a call when you expect the stock to rise. Max loss = premium paid only.</p>
           </div>
-          <div style="background:#FFF5F5;border:1px solid #FC8181;border-radius:12px;padding:1.2rem;">
-            <h3 style="color:#742A2A;font-size:0.97rem;margin-bottom:8px;">📤 Put Option</h3>
-            <p style="color:#742A2A;font-size:0.87rem;margin:0;">Right to <strong>SELL</strong> at the strike price. You buy a put when you expect the stock to fall. Acts like insurance for your portfolio against a market crash.</p>
+          <div style="background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:12px;padding:1.2rem;">
+            <h3 style="color:var(--accent);font-size:.97rem;margin-bottom:8px;font-family:'Cormorant Garamond',serif;">📤 Put Option</h3>
+            <p style="color:var(--text2);font-size:.86rem;margin:0;">Right to <strong style="color:var(--accent)">SELL</strong> at the strike price. Buy a put when you expect the stock to fall. Acts as portfolio insurance.</p>
           </div>
         </div>
-        <h3>Understanding ITM, ATM, OTM</h3>
-        <table class="data-table">
-          <thead><tr><th>Term</th><th>What It Means</th><th>Example (Stock at ₹1000)</th></tr></thead>
-          <tbody>
-            <tr><td><strong>ITM (In The Money)</strong></td><td>Option already has intrinsic value — if exercised now, you'd profit</td><td>Call with strike ₹900 is ITM</td></tr>
-            <tr><td><strong>ATM (At The Money)</strong></td><td>Strike price is equal or very close to current market price</td><td>Call/Put with strike ₹1000 is ATM</td></tr>
-            <tr><td><strong>OTM (Out of The Money)</strong></td><td>No intrinsic value — price needs to move for you to profit</td><td>Call with strike ₹1100 is OTM</td></tr>
-          </tbody>
-        </table>
-        <h3>The Greeks — How Options Are Priced</h3>
+        <h3>The Option Greeks</h3>
         <table class="data-table">
           <thead><tr><th>Greek</th><th>What It Measures</th><th>Practical Meaning</th></tr></thead>
           <tbody>
-            <tr><td><strong>Delta (Δ)</strong></td><td>How much option price moves when underlying moves ₹1</td><td>Deep ITM call has delta near 1 — moves almost like the stock</td></tr>
-            <tr><td><strong>Gamma (Γ)</strong></td><td>Rate of change of delta</td><td>High near expiry — delta becomes very unpredictable</td></tr>
-            <tr><td><strong>Theta (Θ)</strong></td><td>Daily loss in option value due to time passing</td><td>Enemy of option buyers. Friend of option sellers.</td></tr>
-            <tr><td><strong>Vega (ν)</strong></td><td>Sensitivity to implied volatility changes</td><td>Higher IV = pricier options. IV crush after events destroys buyer premiums.</td></tr>
+            <tr><td><strong>Delta (Δ)</strong></td><td>Option price move per ₹1 move in underlying</td><td>Deep ITM call delta near 1 — moves almost like the stock</td></tr>
+            <tr><td><strong>Gamma (Γ)</strong></td><td>Rate of change of delta</td><td>Very high near expiry — delta becomes unpredictable rapidly</td></tr>
+            <tr><td><strong>Theta (Θ)</strong></td><td>Daily value lost just from time passing</td><td>Enemy of buyers; friend of option sellers every single day</td></tr>
+            <tr><td><strong>Vega (ν)</strong></td><td>Sensitivity to volatility changes</td><td>High IV = expensive options; IV crush after events wrecks buyers</td></tr>
           </tbody>
         </table>
-        <div class="tip-box"><span class="tip-icon">💡</span><div><strong>Theta — The Ticking Clock</strong><p>Every single day an option contract loses value just because time is passing — even if the stock price doesn't move at all. This is called <strong>theta decay</strong>. It's why over 80% of options expire worthless — time is always working against option buyers and for option sellers. As a beginner, understand this before risking money.</p></div></div>
+        <div class="tip-box"><span class="tip-icon">💡</span><div><strong>Theta — The Silent Destroyer</strong><p>Every day that passes, an option loses value purely from time decay — even if the stock price doesn't move at all. This is why over 80% of options expire worthless. Sellers collect theta daily; buyers fight against it. Understand this before placing your first options trade.</p></div></div>
       </div>
 
-      <!-- SECTION 8: FUTURES -->
       <div id="ch-futures" class="chapter">
         <div class="chapter-num">🔮 Section 8 — Futures Trading</div>
-        <h2>Futures — A Binding Contract to Buy or Sell Later</h2>
-        <p class="intro-text">A futures contract locks in a price today for a transaction that happens in the future — and both parties must complete it, no matter what the market does.</p>
-        <p>Unlike options (where you have a choice), futures are <strong>obligations</strong>. If you buy a NIFTY futures contract at 22,000, you're agreeing to buy at 22,000 on the expiry date regardless of whether NIFTY moves to 21,000 or 23,000.</p>
-        <div class="def-box"><div class="def-label">📖 Real World Analogy</div><p>A farmer growing wheat doesn't know if the price will be ₹30 or ₹20/kg at harvest. He enters a futures contract to sell at ₹25/kg three months from now — locking in certainty. A flour mill also wants price certainty and takes the other side. Both hedge their risk. This is the original purpose of futures.</p></div>
-        <h3>Types of Futures in India</h3>
+        <h2>Futures — A Binding Contract at Today's Price</h2>
+        <p class="intro-text">A futures contract locks in a price for a transaction that happens on a future date — and unlike options, both parties must follow through regardless of where the market moves.</p>
+        <div class="def-box"><div class="def-label">📖 Real World Origin</div><p>A wheat farmer doesn't know if prices will be ₹30 or ₹20/kg at harvest. He enters a futures contract to sell at ₹25/kg in three months — locking in certainty. A flour mill takes the opposite side wanting the same certainty. Both hedge risk. This is why futures were invented.</p></div>
         <div class="three-col">
-          <div class="factor-card"><div class="fi">📊</div><h4>Index Futures</h4><p>NIFTY and BANKNIFTY futures — most liquid. Settled in cash, no physical delivery. Most popular for traders.</p></div>
-          <div class="factor-card"><div class="fi">🏢</div><h4>Stock Futures</h4><p>Individual stock contracts. Can result in physical delivery of shares if held to expiry. Lot sizes vary per stock.</p></div>
-          <div class="factor-card"><div class="fi">🌾</div><h4>Commodity Futures</h4><p>Gold, silver, crude oil, natural gas on MCX exchange. Agricultural commodities on NCDEX. Can involve physical delivery.</p></div>
+          <div class="factor-card"><div class="fi">📊</div><h4>Index Futures</h4><p>NIFTY and BANKNIFTY — most liquid. Cash-settled. Most popular segment for Indian traders.</p></div>
+          <div class="factor-card"><div class="fi">🏢</div><h4>Stock Futures</h4><p>Individual company contracts. Can involve physical share delivery if held to expiry.</p></div>
+          <div class="factor-card"><div class="fi">🌾</div><h4>Commodity Futures</h4><p>Gold, silver, crude oil, natural gas on MCX. Agricultural goods on NCDEX.</p></div>
         </div>
-        <h3>Open Interest — The Trader's Compass</h3>
-        <p>Open Interest (OI) = total number of active, unsettled futures contracts. It's a key indicator:</p>
-        <ul>
-          <li><strong>Rising OI + Rising Price</strong> = New money entering, strong uptrend — bullish</li>
-          <li><strong>Rising OI + Falling Price</strong> = Fresh shorts being added, strong downtrend — bearish</li>
-          <li><strong>Falling OI + Any Direction</strong> = Positions being closed, trend losing strength</li>
-        </ul>
-        <div class="warn-box"><span class="tip-icon">⚠️</span><div><strong>Margin Calls — Know This Before Trading Futures</strong><p>If your futures position moves against you and your account balance falls below the maintenance margin, you get a <strong>margin call</strong> — your broker will demand more funds immediately or forcibly close your position, often at the worst possible time. Always keep extra buffer funds when trading futures.</p></div></div>
+        <div class="warn-box"><span class="tip-icon">⚠️</span><div><strong>Margin Calls</strong><p>If your futures position moves against you and your account falls below the maintenance margin, your broker demands more funds immediately — or forcibly closes your position at the worst possible moment. Always keep extra buffer capital when trading futures.</p></div></div>
       </div>
 
-      <!-- SECTION 9: BONDS -->
       <div id="ch-bonds" class="chapter">
         <div class="chapter-num">📜 Section 9 — Bonds &amp; Debentures</div>
-        <h2>Bonds — Lending Money and Earning Fixed Returns</h2>
-        <p class="intro-text">When you buy a bond, you're the lender. The company or government borrows your money, pays you regular interest, and returns the full amount when the bond matures.</p>
-        <p>Bonds are the "safe" part of most investment portfolios. They provide predictable income and are generally much less volatile than stocks. The trade-off is lower returns.</p>
+        <h2>Bonds — Fixed Income, Predictable Returns</h2>
+        <p class="intro-text">When you buy a bond, you're the lender. The company or government borrows your money, pays you regular interest, and returns the full amount at maturity.</p>
         <div class="two-col">
-          <div class="factor-card"><div class="fi">🏛️</div><h4>Government Bonds (G-Secs)</h4><p>Issued by RBI on behalf of the Government of India. The safest investment available — backed by the sovereign. Typical yield: 7–8% p.a.</p></div>
-          <div class="factor-card"><div class="fi">🏢</div><h4>Corporate Bonds / NCDs</h4><p>Issued by companies to borrow money. Higher interest than G-Secs but carry company-specific default risk. Always check credit rating.</p></div>
-          <div class="factor-card"><div class="fi">🥇</div><h4>Sovereign Gold Bonds</h4><p>RBI-issued bonds linked to gold price. Earn 2.5% annual interest PLUS gold price appreciation. Zero making charges, no storage risk.</p></div>
-          <div class="factor-card"><div class="fi">📋</div><h4>T-Bills (Treasury Bills)</h4><p>Short-term government borrowing — 91 days, 182 days, 364 days. Sold at a discount, redeemed at face value. Very liquid and safe.</p></div>
+          <div class="factor-card"><div class="fi">🏛️</div><h4>Government Bonds (G-Secs)</h4><p>Issued by RBI on behalf of the Government of India. Safest investment available. Typical yield: 7–8% p.a.</p></div>
+          <div class="factor-card"><div class="fi">🏢</div><h4>Corporate Bonds / NCDs</h4><p>Issued by companies. Higher interest than G-Secs but carry company-specific default risk. Always check rating.</p></div>
+          <div class="factor-card"><div class="fi">🥇</div><h4>Sovereign Gold Bonds</h4><p>RBI gold bonds — earn 2.5% annual interest PLUS gold price appreciation. No storage cost or making charges.</p></div>
+          <div class="factor-card"><div class="fi">📋</div><h4>T-Bills</h4><p>91/182/364-day short-term government instruments. Sold at discount, redeemed at face value. Very liquid.</p></div>
         </div>
-        <h3>Bond vs Debenture — Clear Comparison</h3>
+        <h3>Bond vs Debenture</h3>
         <table class="data-table">
           <thead><tr><th></th><th>Bond</th><th>Debenture</th></tr></thead>
           <tbody>
-            <tr><td><strong>Issued by</strong></td><td>Government or large corporations</td><td>Companies only</td></tr>
-            <tr><td><strong>Security</strong></td><td>Usually secured by specific assets</td><td>Can be secured or unsecured</td></tr>
-            <tr><td><strong>Risk Level</strong></td><td>Generally lower</td><td>Slightly higher (company dependent)</td></tr>
-            <tr><td><strong>Can convert to equity?</strong></td><td>Usually No</td><td>Yes — Convertible Debentures (NCDs)</td></tr>
-            <tr><td><strong>Interest payment</strong></td><td>Fixed, paid at regular intervals</td><td>Fixed or variable, or on maturity</td></tr>
+            <tr><td><strong>Issued By</strong></td><td>Government or large corporations</td><td>Companies only</td></tr>
+            <tr><td><strong>Security</strong></td><td>Usually secured by assets</td><td>Secured or unsecured</td></tr>
+            <tr><td><strong>Convertible?</strong></td><td>Usually No</td><td>Yes — Convertible NCDs possible</td></tr>
+            <tr><td><strong>Risk Level</strong></td><td>Generally lower</td><td>Slightly higher</td></tr>
           </tbody>
         </table>
-        <div class="def-box"><div class="def-label">📖 The Most Important Bond Rule</div><p>Bond prices and interest rates move in <strong>opposite directions</strong>. When RBI raises interest rates, existing bond prices fall (because new bonds now offer better rates). When RBI cuts rates, existing bond prices rise. This inverse relationship is the foundation of all bond trading.</p></div>
-        <h3>Credit Ratings — How Safe Is Your Bond?</h3>
-        <p>Rating agencies like <strong>CRISIL, ICRA, and CARE</strong> rate bonds from AAA (highest safety) down to D (defaulted). Always verify ratings before investing in any corporate bond or NCD. AAA and AA rated instruments are generally safe for retail investors. Anything below BBB is considered speculative.</p>
+        <div class="def-box"><div class="def-label">📖 The Most Important Bond Rule</div><p>Bond prices and interest rates move in <strong>opposite directions</strong>. When RBI raises rates, existing bond prices fall (new bonds offer better rates). When RBI cuts rates, existing bond prices rise. This inverse relationship underpins all bond trading and fixed-income investing.</p></div>
       </div>
 
-      <!-- SECTION 10: MUTUAL FUNDS -->
       <div id="ch-mf" class="chapter">
         <div class="chapter-num">🧺 Section 10 — Mutual Funds &amp; ETFs</div>
         <h2>Mutual Funds &amp; ETFs — Smart Investing Without Stock Picking</h2>
-        <p class="intro-text">A mutual fund pools money from thousands of investors and a professional fund manager invests it in a diversified portfolio — stocks, bonds, or both.</p>
-        <p>You get diversification even with small amounts. A SIP of just ₹500/month in a NIFTY index fund gives you exposure to India's top 50 companies simultaneously. This is the most accessible and recommended starting point for most beginners.</p>
-        <h3>Types of Mutual Funds</h3>
+        <p class="intro-text">A mutual fund pools money from thousands of investors and deploys it in a diversified portfolio. You get instant diversification even with as little as ₹500/month.</p>
         <div class="three-col">
-          <div class="factor-card"><div class="fi">📈</div><h4>Equity Funds</h4><p>Invest primarily in stocks. Highest growth potential but also highest short-term volatility. Best held for 5+ years.</p></div>
-          <div class="factor-card"><div class="fi">📜</div><h4>Debt Funds</h4><p>Invest in bonds and fixed income securities. Stable, predictable returns. Good for 1–3 year investment horizons.</p></div>
-          <div class="factor-card"><div class="fi">⚖️</div><h4>Hybrid Funds</h4><p>Mix of equity and debt — typically 60:40 or 70:30. Moderate risk and returns. Good for conservative investors wanting some equity exposure.</p></div>
+          <div class="factor-card"><div class="fi">📈</div><h4>Equity Funds</h4><p>Invest in stocks. Highest growth potential but highest short-term volatility. Best for 5+ year horizons.</p></div>
+          <div class="factor-card"><div class="fi">📜</div><h4>Debt Funds</h4><p>Invest in bonds. Stable, predictable returns. Good for 1–3 year goals with capital preservation focus.</p></div>
+          <div class="factor-card"><div class="fi">⚖️</div><h4>Hybrid Funds</h4><p>Mix of equity and debt — typically 60:40 or 70:30. Moderate risk. Good for conservative investors wanting some growth.</p></div>
         </div>
-        <h3>Index Fund vs Actively Managed Fund</h3>
-        <div class="two-col">
-          <div class="factor-card"><div class="fi">📊</div><h4>Index Fund / Passive</h4><p>Simply copies the NIFTY 50 or another index. No stock picking. Expense ratio 0.1–0.2%. Over 10+ years, beats most active funds due to lower costs.</p></div>
-          <div class="factor-card"><div class="fi">🧠</div><h4>Active Fund</h4><p>Fund manager picks stocks to beat the index. Expense ratio 0.5–2%. Some do beat the index — but consistently is rare. Higher cost reduces your final corpus significantly.</p></div>
-        </div>
-        <h3>ETF vs Index Fund</h3>
         <table class="data-table">
           <thead><tr><th></th><th>ETF</th><th>Index Fund</th></tr></thead>
           <tbody>
-            <tr><td><strong>Trading</strong></td><td>Like a stock — buy/sell on NSE/BSE any time</td><td>Bought/sold at end-of-day NAV only</td></tr>
-            <tr><td><strong>Demat account needed?</strong></td><td>Yes</td><td>No</td></tr>
-            <tr><td><strong>SIP possible?</strong></td><td>Not automatic</td><td>Yes, very easy</td></tr>
-            <tr><td><strong>Expense ratio</strong></td><td>Extremely low (0.05–0.1%)</td><td>Low (0.1–0.3%)</td></tr>
+            <tr><td><strong>Trading</strong></td><td>Like a stock — any time during market hours</td><td>At end-of-day NAV only</td></tr>
+            <tr><td><strong>Demat Needed</strong></td><td>Yes</td><td>No</td></tr>
+            <tr><td><strong>SIP</strong></td><td>Not automatic</td><td>Very easy, widely available</td></tr>
+            <tr><td><strong>Expense Ratio</strong></td><td>0.05–0.1% (extremely low)</td><td>0.1–0.3% (very low)</td></tr>
           </tbody>
         </table>
-        <div class="tip-box"><span class="tip-icon">💡</span><div><strong>The SIP Compounding Story</strong><p>₹5,000/month SIP in a NIFTY 50 index fund for <strong>20 years</strong> at 12% average annual returns = approximately <strong>₹49 Lakhs</strong> — from only ₹12 Lakhs invested! The extra ₹37 Lakhs is pure compounding. Start early, stay invested, ignore short-term market noise.</p></div></div>
+        <div class="tip-box"><span class="tip-icon">💡</span><div><strong>The SIP Compounding Story</strong><p>₹5,000/month SIP in a NIFTY 50 index fund for <strong>20 years</strong> at 12% average annual return = approximately <strong>₹49 Lakhs</strong> from only ₹12 Lakhs invested. The extra ₹37 Lakhs is pure compounding. Start early. Stay invested. Ignore short-term noise.</p></div></div>
       </div>
 
-      <!-- SECTION 11: RISK -->
       <div id="ch-risk" class="chapter">
         <div class="chapter-num">🛡️ Section 11 — Risk Management</div>
-        <h2>Protecting Your Capital — The #1 Priority</h2>
-        <p class="intro-text">The best traders aren't those who make the most money — they're those who lose the least when things go wrong. Capital preservation comes before profit maximisation.</p>
+        <h2>Protecting Capital — The #1 Priority</h2>
+        <p class="intro-text">The best traders aren't those who make the most — they're those who lose the least when things go wrong. Capital preservation always comes first.</p>
         <div class="steps">
-          <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Never Risk More Than 1–2% Per Trade</h4><p>With ₹1,00,000 capital, your maximum risk per trade = ₹1,000–₹2,000. Even 10 consecutive losing trades = only 10–20% drawdown. Your account survives to fight another day.</p></div></div>
-          <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Set a Stop-Loss BEFORE You Enter a Trade</h4><p>Decide your exit point before you enter. "If this falls 8% from my buy price, I'll exit." Write it down. Do not move the stop-loss lower hoping for a recovery — that's how small losses become disasters.</p></div></div>
-          <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Diversify Across Sectors, Not Just Stocks</h4><p>Owning 10 IT stocks is NOT diversification — one sector crash wipes them all. Spread across banking, IT, pharma, FMCG, energy. If one sector crashes, others may hold or rise.</p></div></div>
-          <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Control Emotions — Follow Your Plan</h4><p>The two biggest emotional mistakes: panic selling at the bottom (fear) and holding/adding at the top (greed). Both destroy wealth. Have a written plan and follow it mechanically.</p></div></div>
-          <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Only Invest Money You Can Leave Alone for Years</h4><p>Never invest your emergency fund, next month's rent, or your child's school fees. Markets can stay down for 2–3 years. The investor who doesn't need the money survives; the one who does gets forced to sell at the worst time.</p></div></div>
+          <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Never Risk More Than 1–2% Per Trade</h4><p>With ₹1,00,000 capital, max risk per trade = ₹1,000–₹2,000. Even 10 consecutive losses = only 10–20% drawdown. Your account survives.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Set a Stop-Loss Before You Enter</h4><p>Decide your exit before you click buy. Write it down. Never move the stop lower hoping for a recovery — that's how small losses become devastating ones.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Diversify Across Sectors, Not Just Stocks</h4><p>10 IT stocks is NOT diversification. Spread across banking, IT, pharma, FMCG, energy. If one sector crashes, others may hold or rise.</p></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Control Emotions — Follow Your Written Plan</h4><p>Panic selling bottoms and greed-holding peaks are how most retail losses happen. A written plan followed mechanically beats gut feelings every time.</p></div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Only Invest What You Can Leave Alone</h4><p>Never invest your emergency fund or money needed within 1–2 years. Forced selling during a crash locks in losses permanently.</p></div></div>
         </div>
-        <div class="def-box"><div class="def-label">📖 Risk-to-Reward Ratio</div><p>A 1:3 ratio means you risk ₹1 to potentially make ₹3. If you're right only 40% of the time with this ratio, your account still grows! Serious traders focus on risk-reward far more than win percentage. A 60% win rate with 1:1 R/R barely breaks even; a 40% win rate with 1:3 R/R is very profitable.</p></div>
+        <div class="def-box"><div class="def-label">📖 Risk-to-Reward Ratio</div><p>A 1:3 ratio means you risk ₹1 to potentially make ₹3. Even being right only 40% of the time, your account grows. Serious traders obsess over R:R far more than win percentage — it's the true edge separator.</p></div>
       </div>
 
-      <!-- SECTION 12: STRATEGY -->
       <div id="ch-strategy" class="chapter">
         <div class="chapter-num">♟️ Section 12 — Trading Strategies</div>
         <h2>Which Strategy Is Right for You?</h2>
-        <p class="intro-text">There is no single "best" strategy. The right one depends on your available time, personality, risk tolerance, and capital size.</p>
+        <p class="intro-text">There is no single best strategy. The right one depends entirely on your available time, personality, risk tolerance, and capital.</p>
         <table class="data-table">
           <thead><tr><th>Strategy</th><th>Hold Period</th><th>Time Required</th><th>Risk</th><th>Best For</th></tr></thead>
           <tbody>
-            <tr><td><strong>Intraday</strong></td><td>Minutes to hours</td><td>Full day at screen</td><td><span class="badge badge-r">Very High</span></td><td>Experienced traders only</td></tr>
-            <tr><td><strong>Swing Trading</strong></td><td>3–15 days</td><td>1–2 hours daily</td><td><span class="badge badge-a">Medium-High</span></td><td>Working professionals</td></tr>
-            <tr><td><strong>Positional</strong></td><td>Weeks to months</td><td>30 minutes daily</td><td><span class="badge badge-a">Medium</span></td><td>Patient, busy individuals</td></tr>
-            <tr><td><strong>Long-term Investing</strong></td><td>3–20 years</td><td>Few hours per month</td><td><span class="badge badge-g">Lower</span></td><td>Everyone, especially beginners</td></tr>
-            <tr><td><strong>SIP / Index Investing</strong></td><td>5–30 years</td><td>Minutes per month</td><td><span class="badge badge-g">Lowest</span></td><td>Absolute beginners, salaried</td></tr>
+            <tr><td><strong>Intraday</strong></td><td>Minutes–Hours</td><td>Full day at screen</td><td><span class="badge badge-r">Very High</span></td><td>Experienced traders only</td></tr>
+            <tr><td><strong>Swing</strong></td><td>3–15 days</td><td>1–2 hrs/day</td><td><span class="badge badge-a">Med-High</span></td><td>Working professionals</td></tr>
+            <tr><td><strong>Positional</strong></td><td>Weeks–Months</td><td>30 mins/day</td><td><span class="badge badge-a">Medium</span></td><td>Patient traders</td></tr>
+            <tr><td><strong>Long-term</strong></td><td>3–20 years</td><td>Few hrs/month</td><td><span class="badge badge-g">Lower</span></td><td>Everyone, especially beginners</td></tr>
+            <tr><td><strong>SIP Index</strong></td><td>5–30 years</td><td>Minutes/month</td><td><span class="badge badge-g">Lowest</span></td><td>Absolute beginners, salaried</td></tr>
           </tbody>
         </table>
-        <h3>Value Investing — The Tried and Tested Way</h3>
-        <p>Buy great companies at fair or cheap prices. Hold them for years and let compounding do the work. This is the approach used by Warren Buffett, Charlie Munger, and India's own Rakesh Jhunjhunwala. It requires patience, discipline, and ignoring short-term market noise — skills that separate successful investors from everyone else.</p>
-        <h3>Momentum Trading — Riding the Wave</h3>
-        <p>Buy stocks that are already moving up strongly and ride the trend until momentum fades. Use technical indicators (RSI, MACD, volume) to confirm strength. Always have a strict stop-loss because momentum stocks can reverse violently and quickly.</p>
-        <div class="tip-box"><span class="tip-icon">💡</span><div><strong>Start with Paper Trading!</strong><p>Before risking real money, practice with imaginary money for at least 3 months. <strong>TradingView</strong> and <strong>Mstock</strong> offer paper trading features. Track every trade, calculate your real P&amp;L, and review your mistakes. Develop a consistent strategy BEFORE going live. Most successful traders paper traded for 6–12 months first.</p></div></div>
+        <div class="tip-box"><span class="tip-icon">💡</span><div><strong>Start with Paper Trading — No Exceptions</strong><p>Before risking real money, practice on <strong>TradingView</strong> or <strong>Mstock</strong> paper mode for at least 3 months. Track every trade. Review your decisions monthly. Develop a consistent strategy and positive track record BEFORE going live. Most successful traders paper traded for 6–12 months first.</p></div></div>
       </div>
 
       <!-- GLOSSARY -->
       <div id="ch-glossary" class="chapter">
-        <div class="chapter-num">📓 Mega Glossary — 50 Terms</div>
+        <div class="chapter-num">📓 Mega Glossary</div>
         <h2>Essential Trading Terms, Simply Explained</h2>
-        <p class="intro-text">Your quick-reference dictionary for every trading and investing word you'll encounter.</p>
+        <p class="intro-text">Your quick-reference dictionary for every trading and investing term you'll ever encounter.</p>
         <div class="gloss-grid">
-          <dl class="gloss-item"><dt>Bull Market 🐂</dt><dd>Rising market where prices gain 20%+ over time. Economy growing, investors optimistic.</dd></dl>
-          <dl class="gloss-item"><dt>Bear Market 🐻</dt><dd>Declining market — prices down 20%+ from peak. Fear dominates, selling pressure high.</dd></dl>
-          <dl class="gloss-item"><dt>IPO 🚀</dt><dd>Initial Public Offering — first time a company sells shares to the public on a stock exchange.</dd></dl>
-          <dl class="gloss-item"><dt>Dividend 💵</dt><dd>Portion of company profits paid directly to shareholders. Extra income just for owning shares.</dd></dl>
-          <dl class="gloss-item"><dt>Demat Account 📁</dt><dd>Electronic account that holds your shares digitally. Like a locker for your investments.</dd></dl>
-          <dl class="gloss-item"><dt>SEBI 🏛️</dt><dd>Securities and Exchange Board of India. The regulator that protects investors and polices markets.</dd></dl>
-          <dl class="gloss-item"><dt>Face Value 💰</dt><dd>Original printed value of a share (usually ₹1, ₹2, or ₹10). Very different from market price.</dd></dl>
-          <dl class="gloss-item"><dt>Market Cap 🏢</dt><dd>Total company value = Share Price × Total Shares. Shows how "big" the company is.</dd></dl>
-          <dl class="gloss-item"><dt>Circuit Breaker ⚡</dt><dd>Auto-halt of trading when price moves too sharply — upper or lower circuits of 5%, 10%, or 20%.</dd></dl>
-          <dl class="gloss-item"><dt>Short Selling 📉</dt><dd>Borrow shares → sell now → buy back cheaper later → return shares → keep the difference.</dd></dl>
-          <dl class="gloss-item"><dt>Volatility 🎢</dt><dd>How dramatically a stock's price moves up and down. High volatility = high risk AND opportunity.</dd></dl>
-          <dl class="gloss-item"><dt>Liquidity 💧</dt><dd>How easily you can buy or sell a stock without affecting its price. High liquidity = easy to trade.</dd></dl>
-          <dl class="gloss-item"><dt>Blue Chip 💎</dt><dd>Shares of large, well-established, financially strong companies with long track records.</dd></dl>
-          <dl class="gloss-item"><dt>FII / FPI 🌍</dt><dd>Foreign investors. Their large buy/sell decisions can move Indian markets significantly in one day.</dd></dl>
-          <dl class="gloss-item"><dt>DII 🏦</dt><dd>Domestic Institutional Investors — Indian mutual funds, LIC, insurance companies. Often buy when FIIs sell.</dd></dl>
-          <dl class="gloss-item"><dt>Spread 📐</dt><dd>Difference between the buy price and sell price of a stock. Tighter spread = more liquid.</dd></dl>
-          <dl class="gloss-item"><dt>Rights Issue 📋</dt><dd>Company offers existing shareholders more shares at a discount. Dilutes existing shareholding.</dd></dl>
-          <dl class="gloss-item"><dt>Bonus Shares 🎁</dt><dd>Free additional shares given to existing shareholders. Total value unchanged — just more pieces of the same pie.</dd></dl>
-          <dl class="gloss-item"><dt>Stock Split ✂️</dt><dd>Each share is split into multiple shares at a lower price. Same total value, more affordable per unit.</dd></dl>
-          <dl class="gloss-item"><dt>EBITDA 📊</dt><dd>Earnings Before Interest, Tax, Depreciation, and Amortisation. Pure operating profitability measure.</dd></dl>
-          <dl class="gloss-item"><dt>NAV 📈</dt><dd>Net Asset Value — per-unit price of a mutual fund. What you pay when you invest in a fund.</dd></dl>
-          <dl class="gloss-item"><dt>SIP 🔄</dt><dd>Systematic Investment Plan — invest a fixed amount every month in a mutual fund automatically.</dd></dl>
-          <dl class="gloss-item"><dt>ELSS 💸</dt><dd>Equity Linked Saving Scheme — tax-saving mutual fund with 3-year lock-in under Section 80C.</dd></dl>
-          <dl class="gloss-item"><dt>Expense Ratio 💳</dt><dd>Annual fee charged by mutual fund as % of assets. Even 1% difference massively impacts 20-year returns.</dd></dl>
-          <dl class="gloss-item"><dt>Alpha (α) 🏆</dt><dd>Extra return earned above the benchmark index. Positive alpha = the fund manager added value.</dd></dl>
-          <dl class="gloss-item"><dt>Beta (β) 📐</dt><dd>Stock's sensitivity to market moves. Beta 1.5 = stock moves 1.5x the market. Below 1 = defensive stock.</dd></dl>
-          <dl class="gloss-item"><dt>Coupon Rate 🏷️</dt><dd>Annual interest rate on a bond. 7% coupon on ₹1000 bond = ₹70/year interest income.</dd></dl>
-          <dl class="gloss-item"><dt>YTM 📈</dt><dd>Yield to Maturity — total annualised return if you hold a bond until it matures. Best way to compare bonds.</dd></dl>
-          <dl class="gloss-item"><dt>NCD 📜</dt><dd>Non-Convertible Debenture — corporate debt that cannot be converted to equity. Usually higher yield than FD.</dd></dl>
-          <dl class="gloss-item"><dt>Strike Price 🎯</dt><dd>The fixed price at which an options contract can be exercised. The core parameter of every options trade.</dd></dl>
-          <dl class="gloss-item"><dt>Premium 💎</dt><dd>Price you pay to buy an options contract. Your maximum possible loss as an options buyer.</dd></dl>
-          <dl class="gloss-item"><dt>Open Interest 📋</dt><dd>Total active futures/options contracts not yet closed. Key indicator of conviction behind a move.</dd></dl>
-          <dl class="gloss-item"><dt>Rollover 🔄</dt><dd>Closing a futures contract near expiry and simultaneously opening a new one for the next expiry.</dd></dl>
-          <dl class="gloss-item"><dt>Theta Decay ⏳</dt><dd>Daily erosion of an options contract's value due to time passing. Works against buyers, for sellers.</dd></dl>
-          <dl class="gloss-item"><dt>IV Crush 💨</dt><dd>Sharp drop in Implied Volatility after an event (earnings, budget). Options prices collapse overnight.</dd></dl>
-          <dl class="gloss-item"><dt>Scalping ⚡</dt><dd>Making many small trades in seconds or minutes. Very high frequency, tiny margins per trade.</dd></dl>
-          <dl class="gloss-item"><dt>Swing Trade 🎢</dt><dd>Holding a trade for a few days to weeks. Captures medium-term price "swings" using technical analysis.</dd></dl>
-          <dl class="gloss-item"><dt>Drawdown 📉</dt><dd>% decline from a portfolio's peak value. A 30% drawdown needs a 43% gain just to recover — manage it!</dd></dl>
-          <dl class="gloss-item"><dt>Portfolio Rebalancing ⚖️</dt><dd>Periodically adjusting your portfolio back to your target allocation (e.g., 70% equity, 30% debt).</dd></dl>
-          <dl class="gloss-item"><dt>Compounding 🌱</dt><dd>Earning returns on your returns. ₹1 Lakh at 15% for 20 years = ₹16.4 Lakhs. Time is the key ingredient.</dd></dl>
-          <dl class="gloss-item"><dt>Rupee Cost Averaging 📅</dt><dd>Investing a fixed amount regularly regardless of price. Automatically buy more when cheap, less when expensive.</dd></dl>
-          <dl class="gloss-item"><dt>Margin of Safety 🛡️</dt><dd>Buying at a significant discount to intrinsic value. Protects against valuation errors and unexpected bad news.</dd></dl>
-          <dl class="gloss-item"><dt>Moat 🏰</dt><dd>A company's sustainable competitive advantage — something that protects it from competitors long-term.</dd></dl>
-          <dl class="gloss-item"><dt>Dead Cat Bounce 🐱</dt><dd>A temporary recovery in price during a broader downtrend. Don't mistake it for a real reversal.</dd></dl>
-          <dl class="gloss-item"><dt>Overbought / Oversold 📊</dt><dd>When RSI is above 70 = overbought (caution). Below 30 = oversold (potential buying opportunity).</dd></dl>
-          <dl class="gloss-item"><dt>Arbitrage ⚖️</dt><dd>Profiting from price differences of the same asset on different exchanges simultaneously. Low risk, low reward.</dd></dl>
-          <dl class="gloss-item"><dt>P/E Multiple Expansion 🎈</dt><dd>When investors are willing to pay a higher P/E over time for the same earnings — stock price rises without profit growth.</dd></dl>
-          <dl class="gloss-item"><dt>Buyback 🔁</dt><dd>Company buys its own shares from market. Reduces supply, often signals management confidence in the stock.</dd></dl>
-          <dl class="gloss-item"><dt>Pledged Shares ⚠️</dt><dd>Promoter shares used as loan collateral. High pledging is risky — if stock falls, lenders can sell shares, crashing price further.</dd></dl>
-          <dl class="gloss-item"><dt>Paper Trading 📝</dt><dd>Simulating trades with imaginary money. Best way to practice and develop a strategy without real risk.</dd></dl>
+          <dl class="gloss-item"><dt>Bull Market 🐂</dt><dd>Rising market — prices gain 20%+ over time. Economy growing, investor confidence high.</dd></dl>
+          <dl class="gloss-item"><dt>Bear Market 🐻</dt><dd>Declining market — prices fall 20%+ from peak. Fear dominates, selling pressure overwhelming.</dd></dl>
+          <dl class="gloss-item"><dt>IPO 🚀</dt><dd>First time a company sells shares to the public on a stock exchange.</dd></dl>
+          <dl class="gloss-item"><dt>Dividend 💵</dt><dd>Portion of company profits paid directly to shareholders — extra income for ownership.</dd></dl>
+          <dl class="gloss-item"><dt>Demat Account 📁</dt><dd>Electronic account that holds your shares digitally — like a bank account for investments.</dd></dl>
+          <dl class="gloss-item"><dt>SEBI 🏛️</dt><dd>Securities &amp; Exchange Board of India — the market regulator that protects investors.</dd></dl>
+          <dl class="gloss-item"><dt>Face Value 💰</dt><dd>Original printed value of a share (typically ₹1, ₹2, ₹10). Not the market price.</dd></dl>
+          <dl class="gloss-item"><dt>Market Cap 🏢</dt><dd>Total company value = Share Price × Total Shares outstanding.</dd></dl>
+          <dl class="gloss-item"><dt>Circuit Breaker ⚡</dt><dd>Auto-halt of trading when price moves too sharply in one direction.</dd></dl>
+          <dl class="gloss-item"><dt>Short Selling 📉</dt><dd>Borrow shares → sell now → buy back cheaper → return shares → keep the profit.</dd></dl>
+          <dl class="gloss-item"><dt>Volatility 🎢</dt><dd>How dramatically a stock price swings. High volatility = big moves in both directions.</dd></dl>
+          <dl class="gloss-item"><dt>Liquidity 💧</dt><dd>How easily you can buy or sell without impacting the price. High liquidity = tight spread.</dd></dl>
+          <dl class="gloss-item"><dt>Blue Chip 💎</dt><dd>Shares of large, financially stable, well-established companies with long track records.</dd></dl>
+          <dl class="gloss-item"><dt>FII / FPI 🌍</dt><dd>Foreign investors — their large buying or selling can move Indian markets significantly.</dd></dl>
+          <dl class="gloss-item"><dt>DII 🏦</dt><dd>Domestic Institutional Investors — Indian mutual funds, LIC, insurance companies.</dd></dl>
+          <dl class="gloss-item"><dt>NAV 📈</dt><dd>Net Asset Value — per-unit price of a mutual fund. What you pay when investing.</dd></dl>
+          <dl class="gloss-item"><dt>SIP 🔄</dt><dd>Systematic Investment Plan — invest a fixed amount in a mutual fund every month.</dd></dl>
+          <dl class="gloss-item"><dt>Coupon Rate 🏷️</dt><dd>Annual interest rate on a bond. 7% coupon on ₹1000 = ₹70/year interest.</dd></dl>
+          <dl class="gloss-item"><dt>YTM 📈</dt><dd>Yield to Maturity — total annualised return if you hold a bond to maturity.</dd></dl>
+          <dl class="gloss-item"><dt>Strike Price 🎯</dt><dd>The fixed price at which an options contract can be exercised.</dd></dl>
+          <dl class="gloss-item"><dt>Premium 💎</dt><dd>Price you pay to buy an options contract — your maximum loss as a buyer.</dd></dl>
+          <dl class="gloss-item"><dt>Open Interest 📋</dt><dd>Total active, unsettled futures/options contracts. Key conviction indicator.</dd></dl>
+          <dl class="gloss-item"><dt>Theta Decay ⏳</dt><dd>Daily erosion of options value purely from time passing. Works against buyers.</dd></dl>
+          <dl class="gloss-item"><dt>IV Crush 💨</dt><dd>Sharp drop in Implied Volatility after a major event — options prices collapse.</dd></dl>
+          <dl class="gloss-item"><dt>Alpha (α) 🏆</dt><dd>Extra return earned above the benchmark index — positive alpha = manager added value.</dd></dl>
+          <dl class="gloss-item"><dt>Beta (β) 📐</dt><dd>Stock sensitivity to market. Beta 1.5 = stock moves 1.5× the market's daily move.</dd></dl>
+          <dl class="gloss-item"><dt>Drawdown 📉</dt><dd>% decline from portfolio's peak. A 30% drawdown needs a 43% gain just to recover!</dd></dl>
+          <dl class="gloss-item"><dt>Moat 🏰</dt><dd>A company's sustainable competitive advantage — protection from rivals long-term.</dd></dl>
+          <dl class="gloss-item"><dt>Rupee Cost Averaging 📅</dt><dd>Investing fixed amounts regularly — automatically buy more when cheap, less when expensive.</dd></dl>
+          <dl class="gloss-item"><dt>Compounding 🌱</dt><dd>Earning returns on your returns. ₹1 Lakh at 15% for 20 years = ₹16.4 Lakhs.</dd></dl>
+          <dl class="gloss-item"><dt>Paper Trading 📝</dt><dd>Simulating trades with imaginary money — the safest way to practice any strategy.</dd></dl>
+          <dl class="gloss-item"><dt>Pledged Shares ⚠️</dt><dd>Promoter shares used as loan collateral — high pledging is a serious risk signal.</dd></dl>
         </div>
       </div>
 
@@ -939,7 +1446,7 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="sb-card">
-        <h3>📚 Jump to Section</h3>
+        <h3>Jump to Section</h3>
         <ul class="toc-list">
           <li><a href="#ch-basics"><span class="toc-num">1</span>Market Basics</a></li>
           <li><a href="#ch-indices"><span class="toc-num">2</span>Stock Indices</a></li>
@@ -957,44 +1464,32 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
         </ul>
       </div>
 
-      <div class="sb-card">
-        <h3>📡 Market Snapshot</h3>
-        <div class="key-num"><span class="lbl">NIFTY 50</span><span class="val up">22,419 ▲ +0.8%</span></div>
-        <div class="key-num"><span class="lbl">SENSEX</span><span class="val up">73,668 ▲ +0.7%</span></div>
-        <div class="key-num"><span class="lbl">NIFTY Bank</span><span class="val up">48,320 ▲ +0.5%</span></div>
-        <div class="key-num"><span class="lbl">India VIX</span><span class="val down">13.2 ▼</span></div>
-        <div class="key-num"><span class="lbl">USD / INR</span><span class="val">₹83.45</span></div>
-        <div class="key-num"><span class="lbl">Gold (10g)</span><span class="val up">₹73,200 ▲</span></div>
-        <div class="key-num"><span class="lbl">Crude Oil</span><span class="val down">$78.4 ▼</span></div>
-        <p style="font-size:0.68rem;color:var(--muted);margin-top:10px;margin-bottom:0;">* Indicative prices for illustration only</p>
-      </div>
-
-      <div class="sb-card" style="background:var(--navy);border-color:var(--navy);">
-        <h3 style="color:var(--green);border-color:rgba(255,255,255,0.1);">💬 Word of Wisdom</h3>
-        <p style="color:rgba(255,255,255,0.82);font-size:0.97rem;font-family:'Fraunces',serif;font-style:italic;line-height:1.55;margin-bottom:8px;">"The stock market is a device for transferring money from the impatient to the patient."</p>
-        <p style="color:rgba(255,255,255,0.35);font-size:0.72rem;margin:0;">— Warren Buffett</p>
+      <div class="sb-card" style="background:var(--accent-dim);border-color:var(--accent-border);">
+        <h3 style="color:var(--accent);">Word of Wisdom</h3>
+        <p style="color:var(--text);font-size:1rem;font-family:'Cormorant Garamond',serif;font-style:italic;line-height:1.6;margin-bottom:8px;">"The stock market is a device for transferring money from the impatient to the patient."</p>
+        <p style="color:var(--muted);font-size:.7rem;margin:0;letter-spacing:.08em;text-transform:uppercase;">— Warren Buffett</p>
       </div>
 
       <div class="sb-card">
         <h3>⚠️ Top Beginner Mistakes</h3>
-        <ul style="list-style:none;font-size:0.82rem;color:var(--slate);">
+        <ul style="list-style:none;font-size:.8rem;color:var(--text2);">
           <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Buying based on tips &amp; rumours</li>
-          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ No stop-loss set before entering</li>
-          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Panic selling in market corrections</li>
-          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Jumping into F&amp;O without preparation</li>
-          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Investing emergency fund money</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ No stop-loss before entering</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Panic selling in corrections</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Jumping into F&amp;O too soon</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">❌ Investing emergency funds</li>
           <li style="padding:6px 0;">❌ Checking portfolio 20× per day</li>
         </ul>
       </div>
 
       <div class="sb-card">
         <h3>🛠️ Free Learning Tools</h3>
-        <ul style="list-style:none;font-size:0.82rem;color:var(--slate);">
+        <ul style="list-style:none;font-size:.8rem;color:var(--text2);">
           <li style="padding:6px 0;border-bottom:1px solid var(--border);">📊 <strong>Screener.in</strong> — Stock financials</li>
-          <li style="padding:6px 0;border-bottom:1px solid var(--border);">📈 <strong>TradingView</strong> — Charts &amp; analysis</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);">📈 <strong>TradingView</strong> — Charts &amp; indicators</li>
           <li style="padding:6px 0;border-bottom:1px solid var(--border);">📱 <strong>Zerodha Varsity</strong> — Free courses</li>
           <li style="padding:6px 0;border-bottom:1px solid var(--border);">📰 <strong>MoneyControl</strong> — Market news</li>
-          <li style="padding:6px 0;">🧾 <strong>NSE India</strong> — Official data</li>
+          <li style="padding:6px 0;">🧾 <strong>NSE India</strong> — Official market data</li>
         </ul>
       </div>
     </aside>
@@ -1005,34 +1500,33 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
 <section id="about">
   <div class="about-inner">
     <div>
-      <div style="font-size:0.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dark);margin-bottom:8px;">About ZInvest</div>
+      <div style="font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">About ZInvest School</div>
       <h2>We Make Finance Simple for Every Indian</h2>
-      <p>ZInvest was born from one simple frustration — financial education in India is either too complicated for beginners or too shallow to be useful. We decided to change that.</p>
+      <p>ZInvest School was born from one frustration — financial education in India is either too complicated for beginners or too shallow to be useful. We decided to change that.</p>
       <p>Our mission is to make every Indian investor confident, informed, and empowered — whether they're starting a ₹500/month SIP or actively trading options. We believe <strong>financial literacy is a fundamental right, not a privilege.</strong></p>
-      <p>Everything on ZInvest is free, jargon-decoded, and written as if explaining to a smart friend who has never invested before — while being deep enough for intermediate traders to learn something new every visit.</p>
+      <p>Everything here is free, jargon-decoded, and written in plain language — while being deep enough for intermediate learners to discover something new every visit.</p>
       <div class="about-values">
-        <div class="val-item"><div class="val-icon">🎯</div><div><h4>Simple First</h4><p>We explain every concept from scratch — no prior knowledge assumed. Ever.</p></div></div>
-        <div class="val-item"><div class="val-icon">✅</div><div><h4>Honest &amp; Unbiased</h4><p>Zero sponsored recommendations. No tips. No pump. Just accurate, balanced education.</p></div></div>
-        <div class="val-item"><div class="val-icon">🔄</div><div><h4>Always Updated</h4><p>Markets evolve constantly. We keep our content current with regulations, new products, and market changes.</p></div></div>
-        <div class="val-item"><div class="val-icon">🌐</div><div><h4>Built for India</h4><p>Every example uses INR, NSE/BSE data, SEBI regulations, and Indian market context — not US markets.</p></div></div>
+        <div class="val-item"><div class="val-icon">🎯</div><div><h4>Simple First</h4><p>Every concept explained as if you've never heard of it before — no prior knowledge assumed.</p></div></div>
+        <div class="val-item"><div class="val-icon">✅</div><div><h4>Honest &amp; Unbiased</h4><p>Zero sponsored recommendations. No tips. No "pump." Just accurate, balanced education.</p></div></div>
+        <div class="val-item"><div class="val-icon">🔄</div><div><h4>Always Updated</h4><p>Markets evolve constantly — our content stays current with new regulations, products, and market structures.</p></div></div>
+        <div class="val-item"><div class="val-icon">🌐</div><div><h4>Built for India</h4><p>Every example uses INR, NSE/BSE context, and SEBI regulations — not US market data.</p></div></div>
       </div>
     </div>
     <div>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem;">
-        <h3 style="font-family:'Fraunces',serif;font-size:1.05rem;color:var(--navy);margin-bottom:1.2rem;">📊 ZInvest in Numbers</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-          <div style="text-align:center;background:white;border:1px solid var(--border);border-radius:10px;padding:1rem;"><span style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:800;color:var(--green);display:block;">150+</span><span style="font-size:0.76rem;color:var(--muted);">Topics Covered</span></div>
-          <div style="text-align:center;background:white;border:1px solid var(--border);border-radius:10px;padding:1rem;"><span style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:800;color:var(--green);display:block;">12</span><span style="font-size:0.76rem;color:var(--muted);">Sections</span></div>
-          <div style="text-align:center;background:white;border:1px solid var(--border);border-radius:10px;padding:1rem;"><span style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:800;color:var(--green);display:block;">₹0</span><span style="font-size:0.76rem;color:var(--muted);">Cost to Learn</span></div>
-          <div style="text-align:center;background:white;border:1px solid var(--border);border-radius:10px;padding:1rem;"><span style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:800;color:var(--green);display:block;">3</span><span style="font-size:0.76rem;color:var(--muted);">Difficulty Levels</span></div>
+      <div class="stats-box">
+        <h3>ZInvest School in Numbers</h3>
+        <div class="stats-nums">
+          <div class="stat-cell"><span class="n">150+</span><span class="l">Topics</span></div>
+          <div class="stat-cell"><span class="n">12</span><span class="l">Sections</span></div>
+          <div class="stat-cell"><span class="n">₹0</span><span class="l">Cost</span></div>
+          <div class="stat-cell"><span class="n">3</span><span class="l">Difficulty Levels</span></div>
         </div>
       </div>
-      <h3 style="font-family:'Fraunces',serif;font-size:1rem;color:var(--navy);margin-bottom:1rem;">👥 Meet the Team</h3>
-      <div class="team-grid">
-        <div class="team-card"><div class="team-av" style="background:#0B1D35;">AK</div><h4>Arjun Kumar</h4><p>Founder &amp; Market Analyst — 8 yrs experience</p></div>
-        <div class="team-card"><div class="team-av" style="background:#00A47A;">PR</div><h4>Priya Rajan</h4><p>Content Lead &amp; SEBI Certified Advisor</p></div>
-        <div class="team-card"><div class="team-av" style="background:#F6AD55;color:#744210;">RN</div><h4>Rahul Nair</h4><p>Technical Analyst &amp; Derivatives Trainer</p></div>
-        <div class="team-card"><div class="team-av" style="background:#63B3ED;color:#1A365D;">SM</div><h4>Sneha Mehta</h4><p>Fundamental Research — CFA Level 2</p></div>
+      <div style="font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Our Team</div>
+      <div class="team-single">
+        <div class="team-av-big">ZI</div>
+        <h4>ZInvest Research Team</h4>
+        <p>A dedicated group of market analysts, SEBI-certified advisors, technical analysts, and fundamental researchers — working together to bring you clear, accurate, and up-to-date financial education. Our team combines decades of combined market experience with a passion for making investing accessible to every Indian.</p>
       </div>
     </div>
   </div>
@@ -1042,24 +1536,25 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
 <section id="contact">
   <div class="contact-inner">
     <div>
-      <h2>Get in Touch</h2>
-      <p>Have a question about any topic? Spotted an error? Want to suggest a new section? We read every message and respond within 48 hours.</p>
+      <div style="font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Get in Touch</div>
+      <h2>We'd Love to Hear From You</h2>
+      <p>Have a question about a topic? Found an error? Want to suggest new content? We read every message and respond within 48 hours.</p>
       <div class="contact-info">
-        <div class="ci"><div class="ci-icon">📧</div><div><h4>Email Us</h4><p>hello@zinvestbm.in</p></div></div>
+        <div class="ci"><div class="ci-icon">📧</div><div><h4>Email</h4><p>hello@zinvestbm.in</p></div></div>
         <div class="ci"><div class="ci-icon">📱</div><div><h4>WhatsApp Community</h4><p>Join 12,000+ learners in our free group</p></div></div>
         <div class="ci"><div class="ci-icon">🐦</div><div><h4>Twitter / X</h4><p>@ZInvestIndia — Daily market insights</p></div></div>
         <div class="ci"><div class="ci-icon">▶️</div><div><h4>YouTube</h4><p>ZInvest — Free video tutorials every week</p></div></div>
-        <div class="ci"><div class="ci-icon">📍</div><div><h4>Office</h4><p>Kochi, Kerala — Kerala Startup Village</p></div></div>
+        <div class="ci"><div class="ci-icon">📍</div><div><h4>Location</h4><p>Kochi, Kerala — Kerala Startup Village</p></div></div>
       </div>
     </div>
     <div>
       <div class="contact-form">
         <div class="cf-row">
           <div class="cf-group"><label>Your Name</label><input type="text" placeholder="Rahul Sharma"></div>
-          <div class="cf-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+          <div class="cf-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
         </div>
         <div class="cf-group">
-          <label>Topic / Subject</label>
+          <label>Subject</label>
           <select>
             <option>General Question</option>
             <option>Content Suggestion</option>
@@ -1068,8 +1563,8 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
             <option>Career at ZInvest</option>
           </select>
         </div>
-        <div class="cf-group"><label>Your Message</label><textarea placeholder="Tell us what's on your mind…"></textarea></div>
-        <button class="cf-btn" onclick="this.textContent='✅ Message Sent! We\'ll reply within 48 hrs.';this.style.background='#68D391';this.disabled=true;">Send Message →</button>
+        <div class="cf-group"><label>Message</label><textarea placeholder="Tell us what's on your mind…"></textarea></div>
+        <button class="cf-btn" onclick="this.textContent='✅ Sent! We\'ll reply within 48 hrs.';this.style.background='var(--green)';this.disabled=true;">Send Message</button>
       </div>
     </div>
   </div>
@@ -1077,22 +1572,39 @@ footer>p{font-size:0.84rem;max-width:480px;margin:0 auto 1.5rem;}
 
 <!-- FOOTER -->
 <footer>
-  <div class="f-logo">Z<span>invest</span></div>
+  <div class="f-logo">Zin<span>vest</span> School</div>
   <p>Your free guide to understanding markets. Built for every Indian who wants to grow their money confidently and wisely.</p>
   <div class="footer-links">
     <a href="#top">Home</a>
     <a href="#topics">Topics</a>
     <a href="#learn">Learn</a>
-    <a href="#about">About Us</a>
+    <a href="#about">About</a>
     <a href="#contact">Contact</a>
     <a href="https://zinvestbm.onrender.com/" target="_blank">ZInvest App</a>
   </div>
   <div class="disclaimer">
-    <strong>Disclaimer:</strong> ZInvest is a free educational platform only. Nothing on this website constitutes financial, investment, or trading advice. Stock market investments are subject to market risks. Please read all scheme-related documents carefully before investing. Past performance is not indicative of future results. Consult a SEBI-registered investment advisor before making any investment decisions.
+    <strong>Disclaimer:</strong> ZInvest School is a free educational platform. Nothing on this website constitutes financial, investment, or trading advice. Stock market investments are subject to market risks. Please read all scheme-related documents carefully before investing. Past performance is not indicative of future results. Consult a SEBI-registered investment advisor before making investment decisions.
   </div>
 </footer>
 
 <script>
+// ── THEME MANAGEMENT ──
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('zinvest-theme', t);
+  document.getElementById('theme-icon').textContent = t === 'dark' ? '🌙' : '☀️';
+  document.getElementById('theme-label').textContent = t === 'dark' ? 'Dark' : 'Light';
+}
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+}
+// Load saved theme on page load
+(function() {
+  const saved = localStorage.getItem('zinvest-theme') || 'dark';
+  applyTheme(saved);
+})();
+
 // ── SEARCH DATA ──
 const TOPICS = [
   {n:"What is the Stock Market?",s:"Market Basics",t:"Beginner",h:"#ch-basics"},
@@ -1104,12 +1616,12 @@ const TOPICS = [
   {n:"Large Cap, Mid Cap, Small Cap",s:"Market Basics",t:"Beginner",h:"#ch-basics"},
   {n:"Demat & Trading Account",s:"Market Basics",t:"Beginner",h:"#ch-basics"},
   {n:"Market Timings & Sessions",s:"Market Basics",t:"Beginner",h:"#ch-basics"},
-  {n:"Types of Orders (Market, Limit, SL)",s:"Market Basics",t:"Beginner",h:"#ch-basics"},
+  {n:"Types of Orders Market Limit SL",s:"Market Basics",t:"Beginner",h:"#ch-basics"},
   {n:"Buying vs Selling Short",s:"Market Basics",t:"Intermediate",h:"#ch-basics"},
-  {n:"What is Liquidity?",s:"Market Basics",t:"Beginner",h:"#ch-basics"},
+  {n:"What is Liquidity",s:"Market Basics",t:"Beginner",h:"#ch-basics"},
   {n:"Circuit Breakers & Trading Halts",s:"Market Basics",t:"Intermediate",h:"#ch-basics"},
   {n:"Dividends & Bonus Shares",s:"Market Basics",t:"Beginner",h:"#ch-basics"},
-  {n:"What is a Stock Index?",s:"Indices",t:"Beginner",h:"#ch-indices"},
+  {n:"What is a Stock Index",s:"Indices",t:"Beginner",h:"#ch-indices"},
   {n:"NIFTY 50",s:"Indices",t:"Beginner",h:"#ch-indices"},
   {n:"SENSEX BSE 30",s:"Indices",t:"Beginner",h:"#ch-indices"},
   {n:"NIFTY Bank Index",s:"Indices",t:"Beginner",h:"#ch-indices"},
@@ -1120,21 +1632,20 @@ const TOPICS = [
   {n:"VIX Volatility Index",s:"Indices",t:"Intermediate",h:"#ch-indices"},
   {n:"Index Rebalancing",s:"Indices",t:"Intermediate",h:"#ch-indices"},
   {n:"Tracking an Index via ETF",s:"Indices",t:"Beginner",h:"#ch-indices"},
-  {n:"Why Indices Matter to Investors",s:"Indices",t:"Beginner",h:"#ch-indices"},
   {n:"How to Research a Stock",s:"Stocks",t:"Beginner",h:"#ch-stocks"},
   {n:"Reading an Annual Report",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
   {n:"Balance Sheet Basics",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
   {n:"Profit & Loss Statement",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
   {n:"Cash Flow Statement",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
   {n:"Revenue vs Profit vs EBITDA",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
-  {n:"Promoter Holding",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
+  {n:"Promoter Holding Why It Matters",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
   {n:"Sector Analysis",s:"Stocks",t:"Beginner",h:"#ch-stocks"},
   {n:"Competitive Moat Advantage",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
   {n:"Growth vs Value Stocks",s:"Stocks",t:"Beginner",h:"#ch-stocks"},
   {n:"Cyclical vs Defensive Stocks",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
   {n:"Stock Splits & Rights Issues",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
   {n:"Buybacks & Their Impact",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
-  {n:"Insider Trading",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
+  {n:"Insider Trading What to Watch",s:"Stocks",t:"Intermediate",h:"#ch-stocks"},
   {n:"P/E Ratio Price-to-Earnings",s:"Metrics",t:"Beginner",h:"#ch-metrics"},
   {n:"EPS Earnings Per Share",s:"Metrics",t:"Beginner",h:"#ch-metrics"},
   {n:"P/B Ratio Price-to-Book",s:"Metrics",t:"Beginner",h:"#ch-metrics"},
@@ -1145,7 +1656,7 @@ const TOPICS = [
   {n:"Current Ratio Quick Ratio",s:"Metrics",t:"Intermediate",h:"#ch-metrics"},
   {n:"PEG Ratio",s:"Metrics",t:"Intermediate",h:"#ch-metrics"},
   {n:"Enterprise Value EV",s:"Metrics",t:"Intermediate",h:"#ch-metrics"},
-  {n:"EV/EBITDA",s:"Metrics",t:"Advanced",h:"#ch-metrics"},
+  {n:"EV EBITDA",s:"Metrics",t:"Advanced",h:"#ch-metrics"},
   {n:"Free Cash Flow FCF",s:"Metrics",t:"Intermediate",h:"#ch-metrics"},
   {n:"Operating Margin",s:"Metrics",t:"Intermediate",h:"#ch-metrics"},
   {n:"Net Profit Margin",s:"Metrics",t:"Intermediate",h:"#ch-metrics"},
@@ -1161,30 +1672,28 @@ const TOPICS = [
   {n:"MACD Indicator",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
   {n:"Bollinger Bands",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
   {n:"Volume Analysis",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
-  {n:"Head & Shoulders Pattern",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
+  {n:"Head Shoulders Pattern",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
   {n:"Double Top Double Bottom",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
-  {n:"Cup & Handle Pattern",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
+  {n:"Cup Handle Pattern",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
   {n:"Fibonacci Retracement",s:"Charts & TA",t:"Advanced",h:"#ch-charts"},
   {n:"Stochastic Oscillator",s:"Charts & TA",t:"Advanced",h:"#ch-charts"},
-  {n:"Doji Hammer Engulfing Candles",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
+  {n:"Doji Hammer Engulfing",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
   {n:"Breakout Trading",s:"Charts & TA",t:"Intermediate",h:"#ch-charts"},
-  {n:"Divergence in Indicators",s:"Charts & TA",t:"Advanced",h:"#ch-charts"},
+  {n:"Divergence Indicators",s:"Charts & TA",t:"Advanced",h:"#ch-charts"},
   {n:"What are Derivatives",s:"Derivatives",t:"Beginner",h:"#ch-derivatives"},
-  {n:"Types Futures Options Swaps Forwards",s:"Derivatives",t:"Beginner",h:"#ch-derivatives"},
-  {n:"Underlying Assets Explained",s:"Derivatives",t:"Beginner",h:"#ch-derivatives"},
+  {n:"Futures Options Swaps Forwards",s:"Derivatives",t:"Beginner",h:"#ch-derivatives"},
   {n:"Lot Size Contract Size",s:"Derivatives",t:"Intermediate",h:"#ch-derivatives"},
   {n:"Expiry Date Settlement",s:"Derivatives",t:"Intermediate",h:"#ch-derivatives"},
-  {n:"Mark-to-Market MTM",s:"Derivatives",t:"Intermediate",h:"#ch-derivatives"},
+  {n:"Mark to Market MTM",s:"Derivatives",t:"Intermediate",h:"#ch-derivatives"},
   {n:"Margin Requirements",s:"Derivatives",t:"Intermediate",h:"#ch-derivatives"},
   {n:"Hedging with Derivatives",s:"Derivatives",t:"Intermediate",h:"#ch-derivatives"},
   {n:"Speculation vs Hedging",s:"Derivatives",t:"Intermediate",h:"#ch-derivatives"},
-  {n:"F&O Ban What Happens",s:"Derivatives",t:"Advanced",h:"#ch-derivatives"},
+  {n:"F&O Ban",s:"Derivatives",t:"Advanced",h:"#ch-derivatives"},
   {n:"What is an Options Contract",s:"Options",t:"Beginner",h:"#ch-options"},
   {n:"Call Option Right to Buy",s:"Options",t:"Beginner",h:"#ch-options"},
   {n:"Put Option Right to Sell",s:"Options",t:"Beginner",h:"#ch-options"},
-  {n:"Strike Price & Premium",s:"Options",t:"Beginner",h:"#ch-options"},
+  {n:"Strike Price Premium",s:"Options",t:"Beginner",h:"#ch-options"},
   {n:"ITM ATM OTM In The Money",s:"Options",t:"Intermediate",h:"#ch-options"},
-  {n:"Intrinsic Value vs Time Value",s:"Options",t:"Intermediate",h:"#ch-options"},
   {n:"Greeks Delta Gamma Theta Vega",s:"Options",t:"Advanced",h:"#ch-options"},
   {n:"Implied Volatility IV",s:"Options",t:"Advanced",h:"#ch-options"},
   {n:"Option Buyer vs Option Seller",s:"Options",t:"Intermediate",h:"#ch-options"},
@@ -1192,16 +1701,14 @@ const TOPICS = [
   {n:"Protective Put Strategy",s:"Options",t:"Intermediate",h:"#ch-options"},
   {n:"Bull Call Spread",s:"Options",t:"Advanced",h:"#ch-options"},
   {n:"Bear Put Spread",s:"Options",t:"Advanced",h:"#ch-options"},
-  {n:"Straddle & Strangle",s:"Options",t:"Advanced",h:"#ch-options"},
+  {n:"Straddle Strangle",s:"Options",t:"Advanced",h:"#ch-options"},
   {n:"Iron Condor",s:"Options",t:"Advanced",h:"#ch-options"},
-  {n:"Options Expiry Weekly vs Monthly",s:"Options",t:"Intermediate",h:"#ch-options"},
+  {n:"Options Expiry Weekly Monthly",s:"Options",t:"Intermediate",h:"#ch-options"},
   {n:"What is a Futures Contract",s:"Futures",t:"Beginner",h:"#ch-futures"},
-  {n:"How Futures Differ from Options",s:"Futures",t:"Beginner",h:"#ch-futures"},
   {n:"Stock Futures vs Index Futures",s:"Futures",t:"Beginner",h:"#ch-futures"},
-  {n:"Commodity Futures Gold Oil Agri",s:"Futures",t:"Intermediate",h:"#ch-futures"},
+  {n:"Commodity Futures Gold Oil",s:"Futures",t:"Intermediate",h:"#ch-futures"},
   {n:"Currency Futures",s:"Futures",t:"Intermediate",h:"#ch-futures"},
-  {n:"Rollover Carrying Futures Forward",s:"Futures",t:"Intermediate",h:"#ch-futures"},
-  {n:"Long & Short in Futures",s:"Futures",t:"Beginner",h:"#ch-futures"},
+  {n:"Rollover Futures Forward",s:"Futures",t:"Intermediate",h:"#ch-futures"},
   {n:"Margin Call Explained",s:"Futures",t:"Intermediate",h:"#ch-futures"},
   {n:"Open Interest OI Analysis",s:"Futures",t:"Intermediate",h:"#ch-futures"},
   {n:"Cash vs Physical Settlement",s:"Futures",t:"Advanced",h:"#ch-futures"},
@@ -1209,11 +1716,10 @@ const TOPICS = [
   {n:"Bond vs Debenture Difference",s:"Bonds",t:"Beginner",h:"#ch-bonds"},
   {n:"Coupon Rate Face Value",s:"Bonds",t:"Beginner",h:"#ch-bonds"},
   {n:"Yield to Maturity YTM",s:"Bonds",t:"Intermediate",h:"#ch-bonds"},
-  {n:"Price vs Yield Inverse Relationship",s:"Bonds",t:"Intermediate",h:"#ch-bonds"},
+  {n:"Price Yield Inverse Relationship",s:"Bonds",t:"Intermediate",h:"#ch-bonds"},
   {n:"Government Bonds G-Secs",s:"Bonds",t:"Beginner",h:"#ch-bonds"},
   {n:"Corporate Bonds",s:"Bonds",t:"Beginner",h:"#ch-bonds"},
   {n:"Convertible Debentures NCD",s:"Bonds",t:"Intermediate",h:"#ch-bonds"},
-  {n:"Secured vs Unsecured Debentures",s:"Bonds",t:"Intermediate",h:"#ch-bonds"},
   {n:"Credit Ratings AAA AA BBB",s:"Bonds",t:"Beginner",h:"#ch-bonds"},
   {n:"Sovereign Gold Bonds SGBs",s:"Bonds",t:"Beginner",h:"#ch-bonds"},
   {n:"RBI Bonds T-Bills",s:"Bonds",t:"Intermediate",h:"#ch-bonds"},
@@ -1224,24 +1730,24 @@ const TOPICS = [
   {n:"SIP Systematic Investment Plan",s:"MF & ETF",t:"Beginner",h:"#ch-mf"},
   {n:"Equity Debt Hybrid Funds",s:"MF & ETF",t:"Beginner",h:"#ch-mf"},
   {n:"Index Funds Passive Investing",s:"MF & ETF",t:"Beginner",h:"#ch-mf"},
-  {n:"What is an ETF Exchange Traded Fund",s:"MF & ETF",t:"Beginner",h:"#ch-mf"},
+  {n:"What is an ETF",s:"MF & ETF",t:"Beginner",h:"#ch-mf"},
   {n:"Direct vs Regular Plans",s:"MF & ETF",t:"Beginner",h:"#ch-mf"},
-  {n:"Expense Ratio Hidden Cost",s:"MF & ETF",t:"Intermediate",h:"#ch-mf"},
+  {n:"Expense Ratio",s:"MF & ETF",t:"Intermediate",h:"#ch-mf"},
   {n:"Exit Load Lock-in Period",s:"MF & ETF",t:"Intermediate",h:"#ch-mf"},
   {n:"Alpha Beta in Funds",s:"MF & ETF",t:"Intermediate",h:"#ch-mf"},
   {n:"ELSS Tax Saving Funds",s:"MF & ETF",t:"Beginner",h:"#ch-mf"},
   {n:"Liquid Overnight Funds",s:"MF & ETF",t:"Beginner",h:"#ch-mf"},
-  {n:"What is Investment Risk",s:"Risk",t:"Beginner",h:"#ch-risk"},
+  {n:"Investment Risk",s:"Risk",t:"Beginner",h:"#ch-risk"},
   {n:"Systematic vs Unsystematic Risk",s:"Risk",t:"Intermediate",h:"#ch-risk"},
   {n:"Diversification",s:"Risk",t:"Beginner",h:"#ch-risk"},
   {n:"Stop-Loss Strategy",s:"Risk",t:"Beginner",h:"#ch-risk"},
   {n:"Position Sizing 1% Rule",s:"Risk",t:"Beginner",h:"#ch-risk"},
-  {n:"Risk-to-Reward Ratio",s:"Risk",t:"Intermediate",h:"#ch-risk"},
+  {n:"Risk to Reward Ratio",s:"Risk",t:"Intermediate",h:"#ch-risk"},
   {n:"Drawdown Portfolio Recovery",s:"Risk",t:"Intermediate",h:"#ch-risk"},
   {n:"Volatility Standard Deviation",s:"Risk",t:"Advanced",h:"#ch-risk"},
   {n:"Beta Market Sensitivity",s:"Risk",t:"Intermediate",h:"#ch-risk"},
   {n:"Emotional Biases in Trading",s:"Risk",t:"Beginner",h:"#ch-risk"},
-  {n:"Intraday Trading Day Trading",s:"Strategy",t:"Intermediate",h:"#ch-strategy"},
+  {n:"Intraday Day Trading",s:"Strategy",t:"Intermediate",h:"#ch-strategy"},
   {n:"Swing Trading",s:"Strategy",t:"Intermediate",h:"#ch-strategy"},
   {n:"Positional Trading",s:"Strategy",t:"Intermediate",h:"#ch-strategy"},
   {n:"Long-Term Investing Buy & Hold",s:"Strategy",t:"Beginner",h:"#ch-strategy"},
@@ -1261,7 +1767,7 @@ function doSearch(q, containerId) {
   const ql = q.toLowerCase();
   const res = TOPICS.filter(t => t.n.toLowerCase().includes(ql) || t.s.toLowerCase().includes(ql)).slice(0, 9);
   if (!res.length) {
-    c.innerHTML = '<div class="sr-empty">No results for "' + q + '"</div>';
+    c.innerHTML = '<div class="sr-empty">No results found for "' + q + '"</div>';
   } else {
     c.innerHTML = res.map(t =>
       `<a class="sr-item" href="${t.h}"><span class="sr-tag">${t.s}</span><div><div class="sr-name">${t.n}</div><div class="sr-desc">${t.t} level</div></div></a>`
@@ -1270,15 +1776,13 @@ function doSearch(q, containerId) {
   c.style.display = 'block';
 }
 
-// Close dropdowns on outside click
 document.addEventListener('click', function(e) {
   ['nav-results','big-results'].forEach(id => {
     const el = document.getElementById(id);
-    if (el && !el.parentElement.contains(e.target)) el.style.display = 'none';
+    if (el && !el.closest('.nav-search, .search-hero-wrap')?.contains(e.target)) el.style.display = 'none';
   });
 });
 
-// Section filter
 function filterSec(key, el) {
   document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
@@ -1287,19 +1791,18 @@ function filterSec(key, el) {
   });
 }
 
-// Quiz handler
 function qa(el, correct, qid) {
   const opts = document.querySelectorAll('#' + qid + ' .quiz-opt');
   opts.forEach(o => o.onclick = null);
   const fb = document.getElementById(qid + '-fb');
   if (correct) {
     el.classList.add('correct');
-    fb.textContent = '✅ Correct! Company A shows strong fundamentals — reasonable valuation, excellent capital efficiency, and very manageable debt.';
+    fb.textContent = '✅ Correct! Company A shows superior fundamentals — lower valuation, higher capital efficiency, and much safer debt levels.';
     fb.className = 'quiz-fb show good';
   } else {
     el.classList.add('wrong');
     opts[0].classList.add('correct');
-    fb.textContent = '❌ Not quite. A high P/E alone doesn\'t mean a stock is better — it can just mean it\'s overpriced. Look at ROE and debt for quality.';
+    fb.textContent = '❌ Not quite. A high P/E alone means nothing — it can just mean overpriced. ROE and D/E reveal the real quality difference here.';
     fb.className = 'quiz-fb show bad';
   }
 }
